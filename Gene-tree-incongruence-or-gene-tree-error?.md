@@ -58,15 +58,15 @@ The trees should be drastically different from each other. At this point, I enco
 
 There can be multiple explanations for the conflicts between gene trees. There might be something interesting going on (ILS, paralogy, HGT etc.), or maybe the gene trees are too difficult to infer and the trees are wrong. It could also be both ;-)
 
-In this practical, we will check if gene tree error could explain the conflicts. We will compute the support values on each gene tree. This time, we will use ParGenes, to avoid having to run the same command 3 times (this is particularly useful if you have 1000 families instead of 3...). You need to adapt the path to `pargenes.py`
+In this practical, we will check if gene tree error could explain the conflicts. We will compute the support values on each gene tree. Run for each of the three families:
 
 ```
-ParGenes/pargenes/pargenes.py -a data/tp1/dataset1/alignments/ -o results/tp1/dataset1/pargenes_bootstraps -c 2  -R "--model GTR" -b 100
+raxml-ng --msa data/tp1/dataset1/alignments/fam_0.fasta --model GTR  --prefix results/tp1/dataset1/bs_fam_0 --tree pars{1} --bs-trees 100 --all
 ```
 
-`-a` is the path to a directory containing all alignments, `-o` is the path to the output directory (that will be created), `-c 2` indicates that we want to parallelize with two cores, `-R` is the argument that we want to pass to raxml (here we want the model GTR), and `-b` is the number of bootstrap trees that we want to generate.
+`-all` indicates that we want to run tree inference, then infer bootstrap trees, and then compute support values on the ML tree. `--tree pars{1}` indicates that we want to start the search from a parsimony tree. `--bs-trees 100` sets the number of bootstrap trees to compute.
 
-The output tree with support values for family `fam_0` can be found at `results/tp1/dataset1/pargenes_bootstraps/supports_run/results/fam_0_fasta.support.raxml.support`. 
+The output tree with support values for family `fam_0` can be found at `results/tp1/dataset1/bs_fam_0.raxml.support`. 
 
 Have a look at the support values. Do you think that the high level of conflicts is due to tree inference error?
 
