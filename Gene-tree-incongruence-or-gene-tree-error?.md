@@ -9,6 +9,8 @@ RAxML-NG is the most recent implementation of RAxML. ParGenes is a wrapper aroun
 
 # First dataset
 
+## Initial analysis
+
 We are going to analyze three gene families. The corresponding alignments are located in `data/tp1/dataset1/alignments/`.
 We will first create an empty directory to store our results under the github repository `GeneRaxWorkshop`:
 ```
@@ -44,9 +46,36 @@ In the output logs:
 * The average absolute distance is the number of branches that are different (averaged over all pairs)
 * The average relative distance is the same score, but normalized to have a score between 0.0 (all trees are identical) and 1.0 (all internal branches of all trees are different)
 * The number of unique topologies should be 1 if all trees are the same and 3 if all 3 trees are different
-```
+
  
-Does the output confirm what you observed with the tree viewer?
+Does the output confirm what you observed with the tree viewer? 
+
+The trees should be drastically different from each other. At this point, I encourage you to stop a bit and to list potential explanations for these differences. Try to think about how you could test test your hypotheses.
+
+
+## Conflict: biological reasons or tree error?
+
+There can be multiple explanations for the conflicts between gene trees. There might be something interesting going on (ILS, paralogy, HGT etc.), or maybe the gene trees are too difficult to infer and the trees are wrong. It could also be both ;-)
+
+In this practical, we will check if gene tree error could explain the conflicts. We will compute the support values on each gene tree. This time, we will use ParGenes, to avoid having to run the same command 3 times (this is particularly useful if you have 1000 families instead of 3...). You need to adapt the path to `pargenes.py`
+
+```
+ParGenes/pargenes/pargenes.py -a data/tp1/dataset1/alignments/ -o results/tp1/dataset1/pargenes_bootstraps -c 2  -R "--model GTR" -b 100
+```
+
+`-a` is the path to a directory containing all alignments, `-o` is the path to the output directory (that will be created), `-c 2` indicates that we want to parallelize with two cores, `-R` is the argument that we want to pass to raxml (here we want the model GTR), and `-b` is the number of bootstrap trees that we want to generate.
+
+The output tree with support values for family `fam_0` can be found at `results/tp1/dataset1/pargenes_bootstraps/supports_run/results/fam_0_fasta.support.raxml.support`. 
+
+Have a look at the support values. Do you think that the high level of conflicts is due to tree inference error?
+
+## Solution
+
+As you might have seen, the trees have quite a good support. This does not always mean that the trees are 100% correct, but most likely, the strong differences between the topologies have another biological reason. I have generated those trees and alignments with SimPhy, a simulator that implements the multi-species coalescent model. I have set a large population size, which resulted in very different trees. In this case, the trees that you obtained exactly correspond to the true gene trees, and the conflicts are due to ILS. Note that it could have been due to any other gene tree evolution mechanism (DTL events for instance). 
+
+
+# Second dataset
+
 
 
 
