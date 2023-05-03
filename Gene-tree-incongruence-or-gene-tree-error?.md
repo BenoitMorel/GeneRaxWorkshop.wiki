@@ -13,6 +13,7 @@ RAxML-NG is the most recent implementation of RAxML. ParGenes is a wrapper aroun
 
 We are going to analyze three gene families. The corresponding alignments are located in `data/tp1/dataset1/alignments/`.
 We will first create an empty directory to store our results under the github repository `GeneRaxWorkshop`:
+
 ```
 cd GeneRaxWorkshop
 mkdir -p results/tp1/dataset1
@@ -75,6 +76,54 @@ As you might have seen, the trees have quite a good support. This does not alway
 
 
 # Second dataset
+
+We will now run the same analysis on the second dataset(`data/tp1/dataset2`).
+First create a new directory for the results.
+
+```
+mkdir -p results/tp1/dataset2
+```
+
+This time, we have 50 alignments. You could manually run raxml 50 times, or write a script to do it for you. Instead, we will use ParGenes, a wrapper for inferring trees from multiple alignments. ParGenes can be run on clusters, and is super useful to analyze large datasets with thousands of families.
+
+
+```
+ParGenes/pargenes/pargenes.py -a data/tp1/dataset2/alignments/ -o results/tp1/dataset2/pargenes_mltrees -c 2  -R "--model GTR"
+```
+
+`-a` is the path to a directory containing all alignments, `-o` is the path to the output directory (that will be created), `-c 2` indicates that we want to parallelize with two cores, `-R` is the argument that we want to pass to raxml (here we want the model GTR).
+
+
+You can find the output gene tree for the family `fam_0` at: `results/tp1/dataset2/pargenes_mltrees/mlsearch_run/results/fam_0_fasta/fam_0_fasta.raxml.bestTree`
+
+You can try to compare a few trees with a tree viewer. Are they similar?
+
+Are you now able to put all the 50 gene trees into one unique file and compute the average rf distance with raxml-ng? (you can also check the Solution section to get the command for this)
+
+We will now compute the support values with ParGenes:
+```
+ParGenes/pargenes/pargenes.py -a data/tp1/dataset2/alignments/ -o results/tp1/dataset2/pargenes_bstrees -c 2  -R "--model GTR" -b 100
+```
+
+The analysis might take quite a few minutes. I invite you to have a look at the logs to get information about the alignment sizes. ParGenes indicates the average number of sites and the maximum number of sites. This might already give you a hint about how much information we have in the MSAs. 
+
+When the analysis has finished, you can find the trees with support values at `results/tp1/dataset2/pargenes_bstrees/supports_run/results/fam_1_fasta.support.raxml.support`
+
+What can we conclude from the support values?
+
+
+## Solution
+
+Here are the commands to compute the average RF distance between the 50 gene trees:
+```
+cat results/tp1/dataset2/pargenes_mltrees/mlsearch_run/results/fam_*_fasta/fam_*_fasta.raxml.bestTree > results/tp1/dataset2/all_gene_trees.newick
+raxml-ng --rfdist --tree results/tp1/dataset2/all_gene_trees.newick --prefix results/tp1/dataset2/all_tree_distances
+
+```
+
+The support values are very low, and most trees are unreliable. There is not much we can say about this dataset, because we can't get good gene trees. As you have already guessed, the number of sites is very low, and this is enough to explain why the alignments don't support well the gene trees. There might have been ILS or something else explaining part of the conflict, but we can't tell. For this practical, I have generated the data with SimPhy, with a very low population size (-> no ILS), and all the conflict is due to gene tree error.
+
+
 
 
 
