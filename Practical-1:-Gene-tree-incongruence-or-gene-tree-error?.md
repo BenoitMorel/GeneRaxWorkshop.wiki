@@ -11,34 +11,34 @@ RAxML-NG is the most recent implementation of RAxML. ParGenes is a wrapper aroun
 
 ## Initial analysis
 
-We are going to analyze three gene families. The corresponding alignments are located in `data/tp1/dataset1/alignments/`.
+We are going to analyze three gene families. The corresponding alignments are located in `data/practical1/dataset1/alignments/`.
 We will first create an empty directory to store our results under the github repository `GeneRaxWorkshop`:
 
 ```
 cd GeneRaxWorkshop
-mkdir -p results/tp1/dataset1
+mkdir -p results/practical1/dataset1
 ```
 
 Infer the corresponding gene trees with `raxml-ng` as follows (you have to adapt the paths and to change the prefix for each family):
 
 ``` 
-raxml-ng --msa data/tp1/dataset1/alignments/fam_0.fasta --model GTR --search1 --prefix results/tp1/dataset1/fam_0
+raxml-ng --msa data/practical1/dataset1/alignments/fam_0.fasta --model GTR --search1 --prefix results/practical1/dataset1/fam_0
 ```
 
 `--msa` indicates the alignment file, `--model` the substitution model (here we use the General Time Reversible for DNA data), `--search1` is an alias to run one single search, and `prefix` indicates where to put the results. If you relaunch another run with the same prefix, `raxml-ng` will complain. You either have to remove the files from the previous run or to use another prefix.
 
 Repeat this for all three alignments (and update the prefix!)
 
-Check that the gene trees were generated in `results/tp1/dataset1/fam_0.raxml.bestTree`. 
+Check that the gene trees were generated in `results/practical1/dataset1/fam_0.raxml.bestTree`. 
 
 It's now time to have a look at the gene trees with any tree viewer. Do they have the same topology? Or are they different from each other? Please note that raxml-ng infers _unrooted_ trees. When comparing the trees, do not look at the position of the root.
 
 A more systematic way for comparing a set of trees is to compute the average distance between each pair of trees (here: (d(tree1, tree2) + d(tree2, tree3) + d(tree1, tree3)) / 3). You can use raxml for that:
 ```
 # concatenate all tree files into one file with the three trees
-cat results/tp1/dataset1/fam_[012].raxml.bestTree > results/tp1/dataset1/all_trees.newick
+cat results/practical1/dataset1/fam_[012].raxml.bestTree > results/practical1/dataset1/all_trees.newick
 # compute the average RF distance with RAxML-NG:
-raxml-ng --rfdist --tree results/tp1/dataset1/all_trees.newick --prefix results/tp1/dataset1/all_trees_distances
+raxml-ng --rfdist --tree results/practical1/dataset1/all_trees.newick --prefix results/practical1/dataset1/all_trees_distances
 ```
 
 Note that once again, if you rerun the same command with the same prefix twice, raxml will complain ;-)
@@ -61,12 +61,12 @@ There can be multiple explanations for the conflicts between gene trees. There m
 In this practical, we will check if gene tree error could explain the conflicts. We will compute the support values on each gene tree. Run for each of the three families:
 
 ```
-raxml-ng --msa data/tp1/dataset1/alignments/fam_0.fasta --model GTR  --prefix results/tp1/dataset1/bs_fam_0 --tree pars{1} --bs-trees 100 --all
+raxml-ng --msa data/practical1/dataset1/alignments/fam_0.fasta --model GTR  --prefix results/practical1/dataset1/bs_fam_0 --tree pars{1} --bs-trees 100 --all
 ```
 
 `-all` indicates that we want to run tree inference, then infer bootstrap trees, and then compute support values on the ML tree. `--tree pars{1}` indicates that we want to start the search from a parsimony tree. `--bs-trees 100` sets the number of bootstrap trees to compute.
 
-The output tree with support values for family `fam_0` can be found at `results/tp1/dataset1/bs_fam_0.raxml.support`. 
+The output tree with support values for family `fam_0` can be found at `results/practical1/dataset1/bs_fam_0.raxml.support`. 
 
 Have a look at the support values. Do you think that the high level of conflicts is due to tree inference error?
 
@@ -77,24 +77,24 @@ As you might have seen, the trees have quite a good support. This does not alway
 
 # Second dataset
 
-We will now run the same analysis on the second dataset(`data/tp1/dataset2`).
+We will now run the same analysis on the second dataset(`data/practical1/dataset2`).
 First create a new directory for the results.
 
 ```
-mkdir -p results/tp1/dataset2
+mkdir -p results/practical1/dataset2
 ```
 
 This time, we have 50 alignments. You could manually run raxml 50 times, or write a script to do it for you. Instead, we will use ParGenes, a wrapper for inferring trees from multiple alignments. ParGenes can be run on clusters, and is super useful to analyze large datasets with thousands of families.
 
 
 ```
-ParGenes/pargenes/pargenes.py -a data/tp1/dataset2/alignments/ -o results/tp1/dataset2/pargenes_mltrees -c 2  -R "--model GTR"
+ParGenes/pargenes/pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical1/dataset2/pargenes_mltrees -c 2  -R "--model GTR"
 ```
 
 `-a` is the path to a directory containing all alignments, `-o` is the path to the output directory (that will be created), `-c 2` indicates that we want to parallelize with two cores, `-R` is the argument that we want to pass to raxml (here we want the model GTR).
 
 
-You can find the output gene tree for the family `fam_0` at: `results/tp1/dataset2/pargenes_mltrees/mlsearch_run/results/fam_0_fasta/fam_0_fasta.raxml.bestTree`
+You can find the output gene tree for the family `fam_0` at: `results/practical1/dataset2/pargenes_mltrees/mlsearch_run/results/fam_0_fasta/fam_0_fasta.raxml.bestTree`
 
 You can try to compare a few trees with a tree viewer. Are they similar?
 
@@ -102,12 +102,12 @@ Are you now able to put all the 50 gene trees into one unique file and compute t
 
 We will now compute the support values with ParGenes:
 ```
-ParGenes/pargenes/pargenes.py -a data/tp1/dataset2/alignments/ -o results/tp1/dataset2/pargenes_bstrees -c 2  -R "--model GTR" -b 100
+ParGenes/pargenes/pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical1/dataset2/pargenes_bstrees -c 2  -R "--model GTR" -b 100
 ```
 
 The analysis might take quite a few minutes. I invite you to have a look at the logs to get information about the alignment sizes. ParGenes indicates the average number of sites and the maximum number of sites. This might already give you a hint about how much information we have in the MSAs. 
 
-When the analysis has finished, you can find the trees with support values at `results/tp1/dataset2/pargenes_bstrees/supports_run/results/fam_1_fasta.support.raxml.support`
+When the analysis has finished, you can find the trees with support values at `results/practical1/dataset2/pargenes_bstrees/supports_run/results/fam_1_fasta.support.raxml.support`
 
 What can we conclude from the support values?
 
@@ -116,8 +116,8 @@ What can we conclude from the support values?
 
 Here are the commands to compute the average RF distance between the 50 gene trees:
 ```
-cat results/tp1/dataset2/pargenes_mltrees/mlsearch_run/results/fam_*_fasta/fam_*_fasta.raxml.bestTree > results/tp1/dataset2/all_gene_trees.newick
-raxml-ng --rfdist --tree results/tp1/dataset2/all_gene_trees.newick --prefix results/tp1/dataset2/all_tree_distances
+cat results/practical1/dataset2/pargenes_mltrees/mlsearch_run/results/fam_*_fasta/fam_*_fasta.raxml.bestTree > results/practical1/dataset2/all_gene_trees.newick
+raxml-ng --rfdist --tree results/practical1/dataset2/all_gene_trees.newick --prefix results/practical1/dataset2/all_tree_distances
 
 ```
 
