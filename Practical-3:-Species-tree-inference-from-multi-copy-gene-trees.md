@@ -4,17 +4,19 @@
 
 We will work with a dataset covering 15 mammal species. This time, the expected species tree is provided. We are working with multi-copy gene families (a family might contain several genes from the same species, e.g. because of duplications). I also provide mapping files, that map each gene to one of the 15 species. 
 
-The dataset that we want to analyze is quite large (~150 mammal gene families) for the practical. We will first randomly select a subset of families to run the analyses faster. The subsampling script takes as input a random seed. 
+The dataset that we want to analyze is quite large (~150 mammal gene families) for the practical. We will first randomly select a subset of families to run the analyses faster. If you are ahead of time, you can rewrite the script yourself in the scripting language of your choice, to sharpen your programming skills (without ChatGPT :D). 
 
-If you don't know what a seed is, it's a number that you can give to programs that use randomness, in order to be able to reproduce a run: if you run the same program twice with the same inputs AND the same random seed, they _should_ output the exact same result. If you run them with a different seed, they _might_ output different results. Programs such as RAxML-NG and SpeciesRax/GeneRax also allow users to specify a seed.
+My subsampling script takes as input a random seed. If you don't know what a seed is, it's a number that you can give to programs that use randomness, in order to be able to reproduce a run: if you run the same program twice with the same inputs AND the same random seed, they _should_ output the exact same result. If you run them with a different seed, they _might_ output different results. Programs such as RAxML-NG and SpeciesRax/GeneRax also allow users to specify a seed.
 
 I encourage you NOT to use the same seed as your neighbors, to check that you get similar results with different subsamplings.
 
+The first parameter is the input datadir, the second parameter is the output datadir, the third parameter is the proportion of families that we want to keep, and the last parameter is the random seed (replace it with another value):
 ```
 mkdir -p results/practical3/
-python 
-
+python ./scripts/subsample_families.py data/practical3/mammals/  results/practical3/mammal_subsampled 0.1 42 # REPLACE 42 with any other number
 ```
+
+
 # Concatenation
 
 
