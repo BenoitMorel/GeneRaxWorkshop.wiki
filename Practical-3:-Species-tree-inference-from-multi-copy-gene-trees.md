@@ -9,7 +9,7 @@
 We will work with a dataset covering 14 mammal species. This time, the expected species tree is provided. We are working with multi-copy gene families (a family might contain several genes from the same species, e.g. because of duplications). I also provide mapping files, that map each gene to one of the 14 species. You first need to decompress the archive:
 
 ```
-mkdir data/practical3/mammals
+mkdir -p data/practical3/mammals
 tar -xzf data/practical3/mammals.tar.gz -C data/practical3/mammals
 ```
 
