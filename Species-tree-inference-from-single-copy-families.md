@@ -52,10 +52,8 @@ Astral outputs branch lengths in coalescent units.
 
 In my case, I obtained different trees with raxml and astral. Here are potential explanations for the differences:
 - 1) Astral is wrong, because the input gene trees are unreliable (remember, that was the conclusion from tp1)
-- 2) RAxML is wrong, because of ILS 
-- 3) Astral and/or RAxML are wrong, because there is not enough data or because some (real) branch lengths of the species tree are very short and thus difficult to resolve.
+- 2) RAxML-NG is wrong, because of ILS 
+- 3) Astral and/or RAxML-NG are wrong, because there is not enough data or because some branch lengths of the true species tree are very short and thus difficult to resolve.
 
-In fact, it turns out that both are wrong. I generated the dataset without ILS, but there is not that much data. 
-
-
+It turns out that both are wrong. I generated the dataset without ILS, but there is not that much data. Interestingly, RAxML-NG is quite confident (high support values) despite being wrong on one split.
 
