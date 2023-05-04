@@ -10,34 +10,35 @@ For this practical, you need the following tools:
 # Supermatrix
 
 We will first build a partitionned supermatrix from all gene alignments, and then run RAxML-NG to infer a tree.
+I have written a script to do the concatenation for you: `concatenate.py` takes as input a directory with MSAs, a substitution model, and the prefix for the output files. The two last parameters are irrelevant for this practical.
 
 ```
-mkdir -p results/tp2/supermatrix
- ./scripts/concatenate.py data/tp1/dataset2/alignments/ GTR results/tp2/supermatrix/supermatrix none min
+mkdir -p results/practical2/supermatrix
+ ./scripts/concatenate.py data/practical1/dataset2/alignments/ GTR results/practical2/supermatrix/supermatrix none min
 ```
 
-Have a look at the partition file (`results/tp2/supermatrix/supermatrix.part`): each line corresponds to a partition (a chunk of the supermatrix). Here, we use the same model (GTR) for each partition, but you could also use different models. 
+Have a look at the partition file (`results/practical2/supermatrix/supermatrix.part`): each line corresponds to a partition (a chunk of the supermatrix). Here, we use the same model (GTR) for each partition, but you could also use different models. 
 
 We can now run RAxML-NG. We can use the parameter "--model" to specify the partition file:
 ```
-raxml-ng --msa results/tp2/supermatrix/supermatrix.fasta --model results/tp2/supermatrix/supermatrix.part --prefix results/tp2/supermatrix/raxml --threads 2 --all
+raxml-ng --msa results/practical2/supermatrix/supermatrix.fasta --model results/practical2/supermatrix/supermatrix.part --prefix results/practical2/supermatrix/raxml --threads 2 --all
 ```
 
 `-all` performs 20 tree searches and automatically decides the number of bootstrap trees required to get stable support values (here it should need 50). 
 
-Have a look at the output file tree (`results/tp2/supermatrix/raxml.raxml.support`). How much would you trust the (unrooted) tree topology?
+Have a look at the output file tree (`results/practical2/supermatrix/raxml.raxml.support`). How much would you trust the (unrooted) tree topology?
 
 Do you remember which unit raxml-ng uses for the branch lengths? Assuming a constant rate of mutations across species, where would you place the root?
 
 # ASTRAL
 
-To run ASTRAL, we first need to infer the gene trees, and then to run ASTRAL on the list of trees. You can do it manually (we already computed the gene trees in TP1). You can also use ParGenes to perform both operations for you:
+To run ASTRAL, we first need to infer the gene trees, and then to run ASTRAL on the list of trees. You can do it manually (we already computed the gene trees in practical 1). You can also use ParGenes to perform both operations for you:
 
 ```
-ParGenes/pargenes/pargenes.py -a data/tp1/dataset2/alignments/ -o results/tp2/astral -c 2 -R "--model GTR" --use-astral 
+ParGenes/pargenes/pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical2/astral -c 2 -R "--model GTR" --use-astral 
 ```
 
-This is almost the same command as in TP1, but we add `--use-astral` to infer a species tree from the gene trees. Have a look at the astral tree (`results/tp2/astral/astral_run/output_species_tree.newick`). Please note that the convention for support values (between 0 and 1) is different than the raxml convention (between 0 and 100). How much would you trust the species tree?
+This is almost the same command as in the practical 1, but we add `--use-astral` to infer a species tree from the gene trees. Have a look at the astral tree (`results/practical2/astral/astral_run/output_species_tree.newick`). Please note that the convention for support values (between 0 and 1) is different than the raxml convention (between 0 and 100). How much would you trust the species tree?
 
 Do you remember the unit used for branch lengths with Astral?
 
@@ -51,7 +52,7 @@ RAxML-NG outputs branch lengths in units of expected average number of substitut
 Astral outputs branch lengths in coalescent units.
 
 In my case, I obtained different trees with raxml and astral. Here are potential explanations for the differences:
-- 1) Astral is wrong, because the input gene trees are unreliable (remember, that was the conclusion from tp1)
+- 1) Astral is wrong, because the input gene trees are unreliable (remember, that was the conclusion from practical 1)
 - 2) RAxML-NG is wrong, because of ILS 
 - 3) Astral and/or RAxML-NG are wrong, because there is not enough data or because some branch lengths of the true species tree are very short and thus difficult to resolve.
 
