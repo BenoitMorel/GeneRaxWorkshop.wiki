@@ -46,7 +46,7 @@ Do raxml-ng and astral produce the same tree? If not, what could explain the dif
 
 # Solutions
 
-RAxML-NG outputs branch lengths in units of expected average number of substitutions per sites. The root should be placed between taxa `2` and `8`, because it would balance the tree best. Note that this is more or less what methods such as midpoint rooting, MAD rooting, or MinVar do.
+RAxML-NG outputs branch lengths in units of expected average number of substitutions per sites. The root should be placed between taxa `1` and `2` on one side, and the rest of the tree on the other side, because it would balance the tree best. Note that this is more or less what methods such as midpoint rooting, MAD rooting, or MinVar do.
 
 Astral outputs branch lengths in coalescent units.
 
