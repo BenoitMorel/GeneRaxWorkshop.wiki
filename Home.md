@@ -1,1 +1,9 @@
-Welcome to the GeneRax workshop!
+Welcome to the GeneRax workshop! 
+
+General guidelines: 
+* If you need help: first ask your neighbor if he knows the solution. Otherwise, do not hesitate to ask the instructors. If you are doing this from home, you can ask questions by [opening an issue](https://github.com/BenoitMorel/GeneRaxWorkshop/issues).
+* Work with your neighbors: I sometimes ask questions in the practical, feel free to discuss the answer with your neighbors. 
+* If you are ahead of time, I sometimes suggest some optional tasks that are a bit more challenging. Alternatively, you can skip the optional tasks and challenge the tools by running some of the analyses on your own data. 
+* If you run late, skip the practical that is blocking you and go to the next one.
+* If there is a mistake in the practical, or if a command does not work on your laptop (I only tried on linux, there might be a few differences on mac for instance) and you have a bypass, please share it with your colleagues: [open an issue](https://github.com/BenoitMorel/GeneRaxWorkshop/issues), describe the problem and your solution.   
+* Enjoy ;-)
