@@ -1,4 +1,4 @@
-In this practical, we will cover two standard method for inferring a species tree from single copy gene families: concatenation (with RAxML-NG) and gene tree (ASTRAL-III). 
+In this practical, we will cover two standard method for inferring a species tree from single copy gene families: supermatrix (with RAxML-NG) and gene tree (ASTRAL-III). 
 
 # Requirements
 
@@ -6,5 +6,56 @@ For this practical, you need the following tools:
 * python3 with the ete3 library (`sudo pip3 install ete3`)
 * ParGenes (ASTRAL-III and RAxML-NG are installed with ParGenes)
 
-# Concatenation
+
+# Supermatrix
+
+We will first build a partitionned supermatrix from all gene alignments, and then run RAxML-NG to infer a tree.
+
+```
+mkdir -p results/tp2/supermatrix
+ ./scripts/concatenate.py data/tp1/dataset2/alignments/ GTR results/tp2/supermatrix/supermatrix none min
+```
+
+Have a look at the partition file (`results/tp2/supermatrix/supermatrix.part`): each line corresponds to a partition (a chunk of the supermatrix). Here, we use the same model (GTR) for each partition, but you could also use different models. 
+
+We can now run RAxML-NG. We can use the parameter "--model" to specify the partition file:
+```
+raxml-ng --msa results/tp2/supermatrix/supermatrix.fasta --model results/tp2/supermatrix/supermatrix.part --prefix results/tp2/supermatrix/raxml --threads 2 --all
+```
+
+`-all` performs 20 tree searches and automatically decides the number of bootstrap trees required to get stable support values (here it should need 50). 
+
+Have a look at the output file tree (`results/tp2/supermatrix/raxml.raxml.support`). How much would you trust the (unrooted) tree topology?
+
+Do you remember which unit raxml-ng uses for the branch lengths? Assuming a constant rate of mutations across species, where would you place the root?
+
+# ASTRAL
+
+To run ASTRAL, we first need to infer the gene trees, and then to run ASTRAL on the list of trees. You can do it manually (we already computed the gene trees in TP1). You can also use ParGenes to perform both operations for you:
+
+```
+ParGenes/pargenes/pargenes.py -a data/tp1/dataset2/alignments/ -o results/tp2/astral -c 2 -R "--model GTR" --use-astral 
+```
+
+This is almost the same command as in TP1, but we add `--use-astral` to infer a species tree from the gene trees. Have a look at the astral tree (`results/tp2/astral/astral_run/output_species_tree.newick`). Please note that the convention for support values (between 0 and 1) is different than the raxml convention (between 0 and 100). How much would you trust the species tree?
+
+Do you remember the unit used for branch lengths with Astral?
+
+Do raxml-ng and astral produce the same tree? If not, what could explain the difference? (spoiler: there are many potential explanation, and it's hard to tell which one is correct :)).
+
+
+# Solutions
+
+RAxML-NG outputs branch lengths in units of expected average number of substitutions per sites. The root should be placed between taxa `2` and `8`, because it would balance the tree best. Note that this is more or less what methods such as midpoint rooting, MAD rooting, or MinVar do.
+
+Astral outputs branch lengths in coalescent units.
+
+In my case, I obtained different trees with raxml and astral. Here are potential explanations for the differences:
+- 1) Astral is wrong, because the input gene trees are unreliable (remember, that was the conclusion from tp1)
+- 2) RAxML is wrong, because of ILS 
+- 3) Astral and/or RAxML are wrong, because there is not enough data or because some (real) branch lengths of the species tree are very short and thus difficult to resolve.
+
+In fact, it turns out that both are wrong. I generated the dataset without ILS, but there is not that much data. 
+
+
 
