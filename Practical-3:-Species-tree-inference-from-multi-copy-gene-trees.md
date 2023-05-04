@@ -1,5 +1,20 @@
 # Requirements
 
+# Subsample the data
+
+We will work with a dataset covering 15 mammal species. This time, the expected species tree is provided. We are working with multi-copy gene families (a family might contain several genes from the same species, e.g. because of duplications). I also provide mapping files, that map each gene to one of the 15 species. 
+
+The dataset that we want to analyze is quite large (~150 mammal gene families) for the practical. We will first randomly select a subset of families to run the analyses faster. The subsampling script takes as input a random seed. 
+
+If you don't know what a seed is, it's a number that you can give to programs that use randomness, in order to be able to reproduce a run: if you run the same program twice with the same inputs AND the same random seed, they _should_ output the exact same result. If you run them with a different seed, they _might_ output different results. Programs such as RAxML-NG and SpeciesRax/GeneRax also allow users to specify a seed.
+
+I encourage you NOT to use the same seed as your neighbors, to check that you get similar results with different subsamplings.
+
+```
+mkdir -p results/practical3/
+python 
+
+```
 # Concatenation
 
 
