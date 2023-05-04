@@ -9,7 +9,7 @@
 # Optional 
 
 If are ahead of time, I invite you to try any other multi-copy method. You will have to install the tools yourself and check how to run them
-* [Asteroid](https://github.com/BenoitMorel/Asteroid/): distance method (I implemented it)
+* [Asteroid](https://github.com/BenoitMorel/Asteroid/): distance method
 * [Astral-Pro-2](https://github.com/chaoszhang/ASTER/blob/master/tutorial/astral-pro.md): quartet method
 * DupTree: a parsimony method, but I can't find it anymore :( Please send me a mail if you find it
 
