@@ -27,6 +27,14 @@ python ./scripts/subsample_families.py data/practical3/mammals/  results/practic
 
 # Concatenation
 
+```
+./scripts/concatenate.py results/practical3/mammal_subsampled/alignments/ GTR results/practical3/mammal_subsampled/concatenation none min
+```
+
+The script should generate an alignment file (`results/practical3/mammal_subsampled/concatenation.fasta`) and a partition file (`results/practical3/mammal_subsampled/concatenation.part`). You can now run RAxML-NG yourself on the generated supermatrix. The partition file can be specified with the `--model` option. I let you find the command yourself, but you can also look at the command that I have used in the `Solution` section.
+
+
+
 
 # SpeciesRax
 
@@ -40,9 +48,15 @@ If are ahead of time, I invite you to try any other multi-copy method. You will 
 
 # Solution
 
+Running raxml-ng on the concatenated alignment:
+```
+
+```
+
 You have most likely found out that multi-copy methods are able to recover the true tree, while concatenation often fails.
 
 However, do not conclude that concatenation is bad:
 * I have "made up" this dataset by selecting multi-copy gene families only and selecting a set of species for which I expected lots of duplication
 * Serious concatenation analyses would not just randomly pick genes to concatenate, but would rather carefully select orthologous genes (maybe with gene trees!) to avoid this issue
 * I have tried to concatenate the whole dataset and to run ramxl-ng, and it recovered the correct tree (feel free to give it a try if you have enough time)
+
