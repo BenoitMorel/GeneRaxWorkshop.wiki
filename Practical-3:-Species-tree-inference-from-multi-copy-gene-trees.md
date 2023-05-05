@@ -44,6 +44,7 @@ raxml-ng --msa results/practical3/mammal_subsampled/concatenation_min.fasta --mo
 
 Does the generated tree correspond to the reference tree? If there are differences, are they correlated to low support values? 
 
+If the generated tree does not correspond to the reference tree, maybe it's because we haven't used all the genes (the `min` strategy discards data). Start again this part of the practical but replace `min` with `max` in the commands (don't forget to update the directory names!)
 
 # SpeciesRax
 
@@ -88,23 +89,6 @@ The other trees are the inferred species tree with different kinds of support va
 * `species_tree_llr.newick`: the support value of a branch is the difference between the likelihood of this rooted tree and the likelihood of the tree rooted at this branch. By default, we don't test all the branches, and some branches might not have a diff value.
 
 
-
- 
-
-
-
-
-  
-
-
-
-
-```
-mpiexec -np 2 generax -f results/practical3/mammal_subsampled/speciesrax_families.txt -s random --prefix results/practical3/mammal_subsampled/speciesrax_run --strategy SKIP --si-strategy HYBRID --do-not-reconcile --per-family-rates --si-quartet-support
-```
-
-
-
 # Optional 
 
 If are ahead of time, I invite you to try any other multi-copy method. You will have to install the tools yourself and check how to run them
@@ -112,17 +96,17 @@ If are ahead of time, I invite you to try any other multi-copy method. You will 
 * [Astral-Pro-2](https://github.com/chaoszhang/ASTER/blob/master/tutorial/astral-pro.md): quartet method, infers an unrooted species tree
 * DupTree: a parsimony method, infers a rooted species tree. But I can't find it anymore :( Please send me a mail if you find it!
 
+Alternatively, you can reproduce the whole practical with another subsample of the data (use another seed).
+
 # Solution
 
-Running raxml-ng on the concatenated alignment:
-```
-
-```
-
-You have most likely found out that multi-copy methods are able to recover the true tree, while concatenation often fails.
+You have most likely observed that multi-copy methods were able to recover the true tree, while concatenation failed (but don't worry if not, there was some randomness in the subsampling and you might have found different results).
 
 However, do not conclude that concatenation is bad:
-* I have "made up" this dataset by selecting multi-copy gene families only and selecting a set of species for which I expected lots of duplication
-* Serious concatenation analyses would not just randomly pick genes to concatenate, but would rather carefully select orthologous genes (maybe with gene trees!) to avoid this issue
-* I have tried to concatenate the whole dataset and to run ramxl-ng, and it recovered the correct tree (feel free to give it a try if you have enough time)
+* I have "made up" this dataset by selecting multi-copy gene families only
+* Serious concatenation analyses would not just randomly pick genes to concatenate, but would rather carefully select orthologous genes (maybe using gene trees!) to avoid this issue
+* I have tried to concatenate the _whole dataset_ and to run ramxl-ng, and it recovered the correct tree (feel free to give it a try if you have enough time)
 
+The conclusion here, is that paralogy should be taken seriously. You should either:
+* identify ortholog groups to generate single-copy families (and then run concatenation or single-copy gene tree methods)
+* run methods that explicitly account for multi-copy gene families
