@@ -27,11 +27,20 @@ python ./scripts/subsample_families.py data/practical3/mammals/  results/practic
 
 # Concatenation
 
+You should now have a dataset with 33 multi-copy gene families. We will try two naive (and not recommended...) approaches to concatenated them into a supermatrix:
+* `min` concatenation: for each family, we randomly pick only one gene per species, and add them to the alignment. The other genes are not used.
+* `max` concatenation: for each family, we apply the `min` strategy. Then, we remove from the gene alignment the genes that were added to the supermatrix. We repeat the procedure until there is no gene in the gene alignment. This way, we use `all` the genes.
+
+Let's start with the min approach
 ```
-./scripts/concatenate.py results/practical3/mammal_subsampled/alignments/ GTR results/practical3/mammal_subsampled/concatenation none min
+./scripts/concatenate.py results/practical3/mammal_subsampled/alignments/ GTR results/practical3/mammal_subsampled/concatenation_min results/practical3/mammal_subsampled/mappings/ min
 ```
 
-The script should generate an alignment file (`results/practical3/mammal_subsampled/concatenation.fasta`) and a partition file (`results/practical3/mammal_subsampled/concatenation.part`). You can now run RAxML-NG yourself on the generated supermatrix. The partition file can be specified with the `--model` option. I let you find the command yourself, but you can also look at the command that I have used in the `Solution` section.
+The script should generate an alignment file (`results/practical3/mammal_subsampled/concatenation.fasta`) and a partition file (`results/practical3/mammal_subsampled/concatenation.part`).  Then, we can run raxml. This time, we will generate 20 bootstrap trees (we usually generate at least 100, but this would be too slow for this workshop). Note that we replace the model parameter (`--model GTR`) with the partition file:
+
+```
+raxml-ng --msa results/practical3/mammal_subsampled/concatenation_min.fasta --model results/practical3/mammal_subsampled/concatenation_min.part --prefix results/practical3/mammal_subsampled/raxml_min --threads 2 --all --tree pars{1} --bs-trees 20
+```
 
 
 
