@@ -31,7 +31,7 @@ You should now have a dataset with 33 multi-copy gene families. We will try two 
 * `min` concatenation: for each family, we randomly pick only one gene per species, and add them to the alignment. The other genes are not used.
 * `max` concatenation: for each family, we apply the `min` strategy. Then, we remove from the gene alignment the genes that were added to the supermatrix. We repeat the procedure until there is no gene in the gene alignment. This way, we use `all` the genes.
 
-Let's start with the min approach
+I provide a script to concatenate the alignments for you. Let's start with the min approach:
 ```
 ./scripts/concatenate.py results/practical3/mammal_subsampled/alignments/ GTR results/practical3/mammal_subsampled/concatenation_min results/practical3/mammal_subsampled/mappings/ min
 ```
@@ -42,10 +42,67 @@ The script should generate an alignment file (`results/practical3/mammal_subsamp
 raxml-ng --msa results/practical3/mammal_subsampled/concatenation_min.fasta --model results/practical3/mammal_subsampled/concatenation_min.part --prefix results/practical3/mammal_subsampled/raxml_min --threads 2 --all --tree pars{1} --bs-trees 20
 ```
 
-
+Does the generated tree correspond to the reference tree? If there are differences, are they correlated to low support values? 
 
 
 # SpeciesRax
+
+We will now try to infer the species tree with SpeciesRax. Instead of concatenating genes, we will infer gene trees with ParGenes and then infer a species tree from the (multi-copy) gene trees. Note that SpeciesRax could perform the gene tree inference, I usually prefer to seperate the two steps (because (i) ParGenes has a better parallel efficiency (ii) if you want to rerun the species tree inference with different parameters, you don't want to rerun the gene tree inference step (iii) you can reuse the gene trees to run other methods such as Asteorid or Astral-Pro).
+
+
+```
+ParGenes/pargenes/pargenes.py -a results/practical3/mammal_subsampled/alignments/ -R "--model GTR" -o results/practical3/mammal_subsampled/pargenes -c 2
+```
+
+Now, we need to prepare a family file for SpeciesRax. This file is required to run GeneRax/SpeciesRax. Please read the corresponding section [here](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file). Writting this file usually requires a bit of scripting. GeneRax provides a [script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_families_file.py) to automatically generate such a file. You first need to have a directory with all gene-to-species mappings (you already have one: `results/practical3/mammal_subsampled/mappings/`), and another directory with all the gene trees. The names of the gene trees (without the file extension) should correspond to the names of the mappings (without the file extension). Those three commands will extract the gene trees from ParGenes and rename them:
+
+```
+mkdir -p results/practical3/mammal_subsampled/gene_trees/
+cp results/practical3/mammal_subsampled/pargenes/mlsearch_run/results/*/*.raxml.bestTree results/practical3/mammal_subsampled/gene_trees/
+for file in results/practical3/mammal_subsampled/gene_trees/*; do mv "${file}" "${file/_fasta.raxml}"; done 
+```
+
+Then you can generate the family file with the following script:
+
+```
+python3 GeneRax/scripts/build_families_file.py results/practical3/mammal_subsampled/alignments/ results/practical3/mammal_subsampled/gene_trees/ results/practical3/mammal_subsampled/mappings/ GTR results/practical3/mammal_subsampled/speciesrax_families.txt
+```
+
+Alternatively, you could generate the family file yourself with your own script ;-)
+
+We can now run SpeciesRax:
+
+```
+generax -f results/practical3/mammal_subsampled/speciesrax_families.txt -s random --prefix results/practical3/mammal_subsampled/speciesrax_run --strategy SKIP --si-strategy HYBRID --do-not-reconcile --per-family-rates --si-quartet-support
+```
+
+`-f` indicates the family file that you just generated. `-s random` indicates that we want to start the search from a random species tree. `--prefix` indicates where to output the files. `--strategy` is the strategy used to perform gene tree correction (but here we want to skip this step). `--si-strategy` is the strategy used to optimize the species tree (by default, GeneRax does not optimize the species tree). `--do-not-reconcile` skips the reconciliation step (we'll play with reconciliation in another practical). `--per-family-rates` allows different DTL rates per family. `--si-quartet-support` will compute support values from quartets.
+
+SpeciesRax outputs several species tree under `results/practical3/mammal_subsampled/speciesrax_run/species_trees/`:
+* `starting_species_tree.newick` is the random starting tree (not interesting for us)
+* `inferred_species_tree.newick` is the final tree
+
+The other trees are the inferred species tree with different kinds of support values. I encourage you to open the following trees with a viewer:
+* `species_tree_quartet_support.newick`: the support value of a branch is the proportion of speciation-driven quartets supporting this branch (the idea was borrowed from Astral-Pro).
+* `species_tree_quartet_support_triplet.newick`: same value, but we also provides the proportions of the two alternative quartets.
+* `species_tree_llr.newick`: the support value of a branch is the difference between the likelihood of this rooted tree and the likelihood of the tree rooted at this branch. By default, we don't test all the branches, and some branches might not have a diff value.
+
+
+
+ 
+
+
+
+
+  
+
+
+
+
+```
+mpiexec -np 2 generax -f results/practical3/mammal_subsampled/speciesrax_families.txt -s random --prefix results/practical3/mammal_subsampled/speciesrax_run --strategy SKIP --si-strategy HYBRID --do-not-reconcile --per-family-rates --si-quartet-support
+```
+
 
 
 # Optional 
