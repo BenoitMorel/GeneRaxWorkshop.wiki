@@ -14,9 +14,9 @@ Welcome to the GeneRax workshop!
 Check that you have all the required dependencies installed (check the README file).  Here is the estimated time required for each practical:
 
 First session:
-* practical 1: 30min
-* practical 2: 30min
-* practical 3: 30min
+* [practical 1](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-1:-Gene-tree-incongruence-or-gene-tree-error%3F): 30min
+* [practical 2](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-2:-Species-tree-inference-from-single-copy-families): 30min
+* [practical 3](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-3:-Species-tree-inference-from-multi-copy-gene-trees): 30min
 
 Second session: wip
 
