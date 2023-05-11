@@ -3,7 +3,7 @@
 For this practical, you need the following tools:
 * [ParGenes](https://github.com/BenoitMorel/ParGenes)
 * [RAxML-NG](https://github.com/amkozlov/raxml-ng), but it is already shipped with ParGenes (`ParGenes/raxml-ng/bin/raxml-ng`)
-* Any tree viewer that can display bootstrap support. I recommend [Phylo.io](https://phylo.io/index.html#) because it allows to easily compare two trees.
+* [Phylo.io](https://phylo.io/index.html#) or any tree viewer that can display bootstrap support values.
 
 RAxML-NG is the most recent implementation of RAxML. ParGenes is a wrapper around RAxML-NG for gene tree inference.
 
