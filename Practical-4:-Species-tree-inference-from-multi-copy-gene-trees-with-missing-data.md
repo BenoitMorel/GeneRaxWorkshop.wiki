@@ -1,5 +1,17 @@
 # Requirements
 
+* python3
+* GeneRax
+* [Phylo.io](https://phylo.io/index.html#) or any tree viewer.
+
+# SpeciesRax and missing data
+
+In this context, _missing data_ represents genes that should belong to a gene family but that is not present in our gene family (e.g. because it was filtered out, wrongly placed into another family, or not sampled). There is no method (to my knowledge) to differentiate missing data from gene loss. 
+
+Some species tree inference methods are more sensitive to missing data than others. For all methods, missing data obviously implies less information, and there is nothing that can be done about this. But for some methods, families with missing data might bias the inference process. In particular, reconciliation methods (such as SpeciesRax) that rely on detecting gene events, and in particular gene losses, can be impacted by missing data. 
+
+SpeciesRax implements a special mode (`--prune-species-tree`) that partially corrects this bias. If you want to know more, please read our [paper](https://academic.oup.com/mbe/article/39/2/msab365/6503503). In this tutorial, we will illustrate how missing data can bias 
+
 
 
 # Without missing data
