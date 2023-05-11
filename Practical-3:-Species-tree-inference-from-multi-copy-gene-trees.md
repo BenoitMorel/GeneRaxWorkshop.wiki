@@ -9,7 +9,7 @@
 We will work with a dataset covering 14 mammal species. This time, the expected species tree is provided. We are working with multi-copy gene families (a family might contain several genes from the same species, e.g. because of duplications). I also provide mapping files, that map each gene to one of the 14 species. You first need to decompress the archive:
 
 ```
-tar -xzf data/practical3/mammals.tar.gz -C data/practical3/
+tar -xzf data/mammals.tar.gz -C data/
 ```
 
 The dataset that we want to analyze is quite large (333 mammal gene families) for the practical. We will first randomly select a subset of families to run the analyses faster. If you are ahead of time, you can rewrite the script yourself in the scripting language of your choice, to sharpen your programming skills (without ChatGPT :D). 
@@ -21,7 +21,7 @@ I encourage you NOT to use the same seed as your neighbors, to check that you ge
 The first parameter is the input datadir, the second parameter is the output datadir, the third parameter is the proportion of families that we want to keep, and the last parameter is the random seed (replace it with another value):
 ```
 mkdir -p results/practical3/
-python ./scripts/subsample_families.py data/practical3/mammals/  results/practical3/mammal_subsampled 0.1 42 # REPLACE 42 with any other number
+python ./scripts/subsample_families.py data/mammals/  results/practical3/mammal_subsampled 0.1 42 # REPLACE 42 with any other number
 ```
 
 
