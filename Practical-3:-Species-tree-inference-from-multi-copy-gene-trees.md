@@ -9,7 +9,7 @@
 We will work with a dataset covering 14 mammal species. This time, the expected species tree is provided. We are working with multi-copy gene families (a family might contain several genes from the same species, e.g. because of duplications). I also provide mapping files, that map each gene to one of the 14 species. You first need to decompress the archive:
 
 ```
-tar -xzf data/mammals.tar.gz -C data/
+tar -xzf data/practical3/mammals.tar.gz -C data/practical3
 ```
 
 The dataset that we want to analyze is quite large (333 mammal gene families) for the practical. We will first randomly select a subset of families to run the analyses faster. If you are ahead of time, you can rewrite the script yourself in the scripting language of your choice, to sharpen your programming skills (without ChatGPT :D). 
