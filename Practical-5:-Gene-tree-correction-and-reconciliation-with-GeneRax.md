@@ -52,6 +52,19 @@ We have changed the strategy (SPR instead of EVAL) and the output directory name
 What is the effect on the number of gene duplications and losses? Does it look more plausible?
 
 
+# Per family DTL probabilities
+
+By default, all families share the same DTL rates. GeneRax also provides an option to estimate one set of DTL rates per family (`--per-family-rates`).
+
+Run:
+```
+generax --families data/practical5/plants/families.txt --species-tree data/practical5/plants/speciesTree.newick  --rec-model UndatedDL --prefix results/practical5/plants/correction_perfam/ --strategy SPR --per-family-rates
+```
+
+You can find the per-family rates in the `stats.txt` files: `results/practical5/plants/correction_perfam/results/Phy003AED5_CUCME/stats.txt`
+Check this [page](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#outputs) for a description of the file. Do the families have the same duplication and loss rates? 
+
+
 # Optional: what about HGTs?
 
 You can also try to run GeneRax on the [cyanobacteria dataset](https://github.com/BenoitMorel/GeneRax/tree/master/data/cyanobacteria). You will need to create a family file with the unique gene family from this dataset. Do not forget to replace the `UndatedDL` model with the `UndatedDTL` model.
