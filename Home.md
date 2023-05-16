@@ -11,16 +11,16 @@ Welcome to the GeneRax workshop!
 
 # Getting started:
 
-Check that you have all the required dependencies installed (check the README file).  Here is the estimated time required for each practical:
+Check that you have all the required dependencies installed (check the README file). Here is the estimated time required for each practical. I highlighted the most important tutorials:
 
 First session:
 * [practical 1](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-1:-Gene-tree-incongruence-or-gene-tree-error%3F): 30min
 * [practical 2](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-2:-Species-tree-inference-from-single-copy-families): 30min
-* [practical 3](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-3:-Species-tree-inference-from-multi-copy-gene-trees): 30min
+* [**practical 3**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-3:-Species-tree-inference-from-multi-copy-gene-trees): 30min**
 * [practical 4](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-4:-Species-tree-inference-from-multi-copy-gene-trees-with-missing-data): 30min
 
 Second session: wip
-* [practical 5](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-5:-Gene-tree-correction-and-reconciliation-with-GeneRax): 
+* [**practical 5**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-5:-Gene-tree-correction-and-reconciliation-with-GeneRax): 
 * [practical 6](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-6:-Gene-tree-reconciliation,-what's-wrong-with-this-dataset%3F): 30min
 * practical 7
 * practical 8
