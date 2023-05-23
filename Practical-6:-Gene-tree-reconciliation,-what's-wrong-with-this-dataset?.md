@@ -6,9 +6,9 @@
 
 _Note: for this practical, try to find the command lines to run yourself. But if it takes too much time for you to figure out how to run the tools, you can also check the solution section._
 
-Your team has managed to build a cool and fancy dataset with 15 penguin genomes. Your job is to analyze it to see if there is anything interesting going on. You remember this French guy at a workshop that talked about a miraculous tool called GeneRax that can infer DTL events, and you decide to try it on your dataset. You decide to start with a subset of 20 gene families, to get a feeling on the dataset.
+Your team has managed to build a cool and fancy dataset with 15 penguin genomes. Your job is to analyze it to see if there is anything interesting going on. You remember this French guy at a workshop that talked about a miraculous tool called GeneRax that can infer DTL events, and you decide to try it on your dataset. You decide to start with a subset of 20 gene families.
 
-The 20 families can be found under `data/practical6/pinguins/`. Remember that there is a script (`python3 GeneRax/scripts/build_family_file.py`) that can generate the family file for you. You decide to use `GTR+G` for the substitution model. Now run GeneRax to correct and reconcile the gene trees with the species tree that your team inferred (`data/practical6/pinguins/species_tree.newick`). As an expert in penguins, you already know what to expect: maybe a few duplications and losses, and no horizontal gene transfers. 
+The 20 families can be found under `data/practical6/pinguins/`. Remember that there is a script (`python3 GeneRax/scripts/build_family_file.py`) that can generate the family file for you. You decide to use `GTR+G` for the substitution model. Now run GeneRax to correct and reconcile the gene trees with the species tree that your team inferred (`data/practical6/pinguins/species_tree.newick`). You expect a few duplications and losses, and no horizontal gene transfers. 
 
 Check the DTL rates in the logs. Are there any transfers?
 
