@@ -23,17 +23,21 @@ You realize that there are many transfers from penguin `10` to penguin `9`. You 
 
 # What's wrong with this dataset?
 
-You have serious doubts about those transfers. And you don't believe that this can be a hybridization. Also, you don't really trust the master student that generated the dataset. There must be something wrong, and you decide to investigate. What do you think could cause such a high number of transfers between two species?
+You have serious doubts about those transfers. And you don't believe that this can be a hybridization. Also, you don't really trust the master student that generated the dataset. There must be something wrong, and you decide to investigate. What do you think could cause such a high number of transfers between two specific species? How could you confirm your hypothesis? 
 
-You decide to run SpeciesRax on the gene trees to confirm your hypothesis. Can you guess which species will be moved, and where? Run SpeciesRax and check your answer. Note that if you run SpeciesRax from the suspicious species tree, you can see which node is moved next to which node in the logs. Do not disable gene tree correction with `--strategy SKIP`. You also want to see 
+Try to fix the problem by yourself and to run GeneRax again on the corrected input dataset, to see if you still observe many transfers. If you don't know what to do, go to the solution section.
 
-Then run GeneRax on the new species tree. Do you still observe a high rate of transfer?
+
+
+
 
 
 
 
 
 # Solutions
+
+The problem is that the species tree is wrong. The high transfer between two species suggests that those two species might be sister in the true species tree. Here, you can easily check by running SpeciesRax on the input gene trees to recompute the species tree. If you run SpeciesRax and use the wrong species tree as the starting species tree, you will see in the logs which species is/are moved by SpeciesRax.
 
 Here are the commands to run the whole tutorial:
 
@@ -45,3 +49,15 @@ generax -f results/practical6/firstrun/families.txt -s data/practical6/penguins/
 ```
 
 SpeciesRax run:
+```
+mkdir -p results/practical6/secondrun
+generax -f results/practical6/firstrun/families.txt -s data/practical6/penguins/species_tree.newick -p results/practical6/secondrun/generax --strategy SKIP --si-strategy HYBRID
+cp results/practical6/secondrun/generax/species_trees/inferred_species_tree.newick results/practical6/corrected_species_tree.newick
+```
+
+Second GeneRax run:
+```
+generax -f results/practical6/firstrun/families.txt -s results/practical6/corrected_species_tree.newick -p results/practical6/secondrun/generax
+```
+
+You might get a few spurious transfers, but substantially less than in the second run. 
