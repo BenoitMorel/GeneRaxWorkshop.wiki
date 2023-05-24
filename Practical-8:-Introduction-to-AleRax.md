@@ -5,3 +5,10 @@ _Warning: at this time, AleRax is not published nor officially released. If you 
 # Requirements
 
 
+# Practical
+
+```
+mkdir -p results/practical8
+./deps/GeneRax/scripts/build_family_file.py data/practical8/alignments/ data/practical8/trees/ data/practical8/mappings/ NONE results/practical8/families.txt
+```
+
