@@ -22,5 +22,5 @@ First session:
 Second session: wip
 * [**practical 5**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-5:-Gene-tree-correction-and-reconciliation-with-GeneRax): 
 * [practical 6](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-6:-Gene-tree-reconciliation,-what's-wrong-with-this-dataset%3F): 30min
-* practical 7
-* practical 8
+* [practical 7](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-7:-Impact-of-ILS)
+* [practical 8](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-8:-Introduction-to-AleRax)
