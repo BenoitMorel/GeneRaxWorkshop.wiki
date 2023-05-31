@@ -50,13 +50,14 @@ In the output logs:
 * The average relative distance is the same score, but normalized to have a score between 0.0 (all trees are identical) and 1.0 (all internal branches of all trees are different)
 * The number of unique topologies should be 1 if all trees are the same and 3 if all 3 trees are different
 
- 
 Does the output confirm what you observed with the tree viewer? 
+
+I also provide a python script (`./scripts/rf_distance.py`) to compute the normalized RF distance between two trees. Run it on each of the three pairs of trees. Do you obtain the same average RF distance?
 
 The trees should be drastically different from each other. At this point, I encourage you to stop a bit and to list potential explanations for these differences. Try to think about how you could test test your hypotheses.
 
 
-## Conflict: biological reasons or tree error?
+## Conflict: biological explanation or tree reconstruction error?
 
 There can be multiple explanations for the conflicts between gene trees. There might be something interesting going on (ILS, paralogy, HGT etc.), or maybe the gene trees are too difficult to infer and the trees are wrong. It could also be both ;-)
 
