@@ -35,7 +35,7 @@ Do you remember which unit raxml-ng uses for the branch lengths? Assuming a cons
 To run ASTRAL, we first need to infer the gene trees, and then to run ASTRAL on the list of trees. You can do it manually (we already computed the gene trees in practical 1). You can also use ParGenes to perform both operations for you:
 
 ```
-ParGenes/pargenes/pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical2/astral -c 2 -R "--model GTR" --use-astral 
+pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical2/astral -c 2 -R "--model GTR" --use-astral 
 ```
 
 This is almost the same command as in the practical 1, but we add `--use-astral` to infer a species tree from the gene trees. Have a look at the astral tree (`results/practical2/astral/astral_run/output_species_tree.newick`). Please note that the convention for support values (between 0 and 1) is different than the raxml convention (between 0 and 100). How much would you trust the species tree?
