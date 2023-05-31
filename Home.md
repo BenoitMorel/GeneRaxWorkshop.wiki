@@ -9,6 +9,17 @@ Welcome to the GeneRax workshop!
 * If there is a mistake in the practical, or if a command does not work on your laptop (I only tried on linux, there might be a few differences on mac for instance) and you have a bypass, please share it with your colleagues: [open an issue](https://github.com/BenoitMorel/GeneRaxWorkshop/issues), describe the problem and your solution.   
 * Enjoy ;-)
 
+# Are you familiar with the UNIX command lines?
+
+Most tools that we will use do not have a graphical interface. You will have to use the UNIX console to run them. If you don't know the basic commands (`ls`, `rm`, `cp`, `mv`, `cat` etc.), you might want to learn them first. For instance:
+* A quick introduction to the command line [here](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) (read 3, 4, and 5)
+* A [list](https://www.guru99.com/linux-commands-cheat-sheet.html) of the basic commands
+
+If you are uncomfortable with using the console, I strongly encourage you to do this practical in pair with another student that knows how to use it.
+
+In this workshop, all commands and scripts can be run from the root directory of this github repository (`GeneRaxWorkshop`).
+
+
 # Getting started:
 
 Check that you have all the required dependencies installed (check the README file). Here is the estimated time required for each practical. I highlighted the most important tutorials:
