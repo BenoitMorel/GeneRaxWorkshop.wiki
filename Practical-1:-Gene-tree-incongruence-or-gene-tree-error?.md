@@ -7,15 +7,17 @@ For this practical, you need the following tools:
 
 RAxML-NG is the most recent implementation of RAxML. ParGenes is a wrapper around RAxML-NG for gene tree inference.
 
+All scripts and command lines will be run from the directory `GeneRaxWorkshop` (the root of this github repository)
+
 # First dataset
 
 ## Initial analysis
 
-We are going to analyze three gene families. The corresponding alignments are located in `data/practical1/dataset1/alignments/`.
+
+We are going to analyze three gene families. The corresponding alignments are located in `data/practical1/dataset1/alignments/`. Check the content of this directory (you should have three sequence alignments).
 We will first create an empty directory to store our results under the github repository `GeneRaxWorkshop`:
 
 ```
-cd GeneRaxWorkshop
 mkdir -p results/practical1/dataset1
 ```
 
