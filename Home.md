@@ -22,16 +22,16 @@ In this workshop, all commands and scripts can be run from the root directory of
 
 # Getting started:
 
-Check that you have all the required dependencies installed (check the README file). Here is the estimated time required for each practical. I highlighted the most important tutorials:
+Check that you have all the required dependencies installed (check the README file). Here is the list of all practicals. I highlighted the most important ones (if you run late, skip the non-highlighted ones):
 
 First session:
-* [practical 1](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-1:-Gene-tree-incongruence-or-gene-tree-error%3F): 30min
-* [practical 2](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-2:-Species-tree-inference-from-single-copy-families): 30min
-* [**practical 3**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-3:-Species-tree-inference-from-multi-copy-gene-trees): 30min**
-* [practical 4](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-4:-Species-tree-inference-from-multi-copy-gene-trees-with-missing-data): 30min
+* [**practical 1**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-1:-Gene-tree-incongruence-or-gene-tree-error%3F): Gene tree incongruence or gene tree error?
+* [practical 2](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-2:-Species-tree-inference-from-single-copy-families): Species tree inference from single-copy gene families
+* [**practical 3**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-3:-Species-tree-inference-from-multi-copy-gene-trees): Species tree inference from multi-copy gene families
+* [practical 4](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-4:-Species-tree-inference-from-multi-copy-gene-trees-with-missing-data): Species tree inference from multi-copy gene families with missing data
 
-Second session: wip
-* [**practical 5**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-5:-Gene-tree-correction-and-reconciliation-with-GeneRax): 
-* [practical 6](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-6:-Gene-tree-reconciliation,-what's-wrong-with-this-dataset%3F): 30min
+Second session: 
+* [**practical 5**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-5:-Gene-tree-correction-and-reconciliation-with-GeneRax):
+* [practical 6](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-6:-Gene-tree-reconciliation,-what's-wrong-with-this-dataset%3F)
 * [practical 7](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-7:-Impact-of-ILS)
 * [practical 8](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-8:-Introduction-to-AleRax)
