@@ -91,7 +91,7 @@ This time, we have 50 alignments. You could manually run raxml 50 times, or writ
 
 
 ```
-ParGenes/pargenes/pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical1/dataset2/pargenes_mltrees -c 2  -R "--model GTR"
+pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical1/dataset2/pargenes_mltrees -c 2  -R "--model GTR"
 ```
 
 `-a` is the path to a directory containing all alignments, `-o` is the path to the output directory (that will be created), `-c 2` indicates that we want to parallelize with two cores, `-R` is the argument that we want to pass to raxml (here we want the model GTR).
@@ -105,7 +105,7 @@ Are you now able to put all the 50 gene trees into one unique file and compute t
 
 We will now compute the support values with ParGenes:
 ```
-ParGenes/pargenes/pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical1/dataset2/pargenes_bstrees -c 2  -R "--model GTR" -b 100
+pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical1/dataset2/pargenes_bstrees -c 2  -R "--model GTR" -b 100
 ```
 
 The analysis might take quite a few minutes. I invite you to have a look at the logs to get information about the alignment sizes. ParGenes indicates the average number of sites and the maximum number of sites. This might already give you a hint about how much information we have in the MSAs. 
