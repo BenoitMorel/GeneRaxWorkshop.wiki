@@ -31,7 +31,7 @@ First session:
 * [practical 4](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-4:-Species-tree-inference-from-multi-copy-gene-trees-with-missing-data): Species tree inference from multi-copy gene families with missing data
 
 Second session: 
-* [**practical 5**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-5:-Gene-tree-correction-and-reconciliation-with-GeneRax):
-* [practical 6](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-6:-Gene-tree-reconciliation,-what's-wrong-with-this-dataset%3F)
-* [practical 7](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-7:-Impact-of-ILS)
-* [practical 8](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-8:-Introduction-to-AleRax)
+* [**practical 5**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-5:-Gene-tree-correction-and-reconciliation-with-GeneRax): Gene tree correction and reconciliation with GeneRax
+* [practical 6](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-6:-Gene-tree-reconciliation,-what's-wrong-with-this-dataset%3F): What's wrong with this dataset?
+* [practical 7](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-7:-Impact-of-ILS): Impact of ILS on gene tree reconciliation
+* [practical 8](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-8:-Introduction-to-AleRax): Introduction to AleRax
