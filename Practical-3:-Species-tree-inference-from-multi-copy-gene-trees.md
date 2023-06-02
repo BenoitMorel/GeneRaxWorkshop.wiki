@@ -61,8 +61,11 @@ pargenes.py -a results/practical3/mammal_subsampled/alignments/ -R "--model GTR"
 Now, we need to prepare a family file for SpeciesRax. This file is required to run GeneRax/SpeciesRax. Please read the corresponding section [here](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file). Writting this file usually requires a bit of scripting. GeneRax provides a [script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_families_file.py) to automatically generate such a file. You first need to have a directory with all gene-to-species mappings (you already have one: `results/practical3/mammal_subsampled/mappings/`), and another directory with all the gene trees. The names of the gene trees (without the file extension) should correspond to the names of the mappings (without the file extension). Those three commands will extract the gene trees from ParGenes and rename them:
 
 ```
+# create the directory that will contain the gene trees
 mkdir -p results/practical3/mammal_subsampled/gene_trees/
+# copy the gene trees from the output of pargenes to our new directory 
 cp results/practical3/mammal_subsampled/pargenes/mlsearch_run/results/*/*.raxml.bestTree results/practical3/mammal_subsampled/gene_trees/
+# rename the gene tree files
 for file in results/practical3/mammal_subsampled/gene_trees/*; do mv "${file}" "${file/_fasta.raxml}"; done 
 ```
 
@@ -103,7 +106,7 @@ Alternatively, you can reproduce the whole practical with another subsample of t
 
 # Solution
 
-You have most likely observed that multi-copy methods were able to recover the true tree, while concatenation failed (but don't worry if not, there was some randomness in the subsampling and you might have found different results).
+You have most likely observed that multi-copy methods were able to recover the true tree, while concatenation failed (but don't worry if not, there was some randomness in the subsampling and you might have found different results. For instance, concatenation managed to recover the correct tree when I used the seed 43).
 
 However, do not conclude that concatenation is bad:
 * I have "made up" this dataset by selecting multi-copy gene families only
