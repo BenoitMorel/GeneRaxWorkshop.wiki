@@ -78,7 +78,7 @@ First create a new directory for the results.
 mkdir -p results/practical1/dataset2
 ```
 
-This time, we have 50 alignments. You could manually run raxml 50 times, or write a script to do it for you. Instead, we will use ParGenes, a wrapper for inferring trees from multiple alignments. ParGenes can be run on clusters, and is super useful to analyze large datasets with thousands of families.
+This time, we have 50 alignments. You could manually run raxml 50 times, or write a script to do it for you. Instead, we will use ParGenes, a wrapper for inferring trees from multiple alignments. ParGenes can be run on clusters, and is super useful to analyze large datasets with thousands of families. You can find more information about ParGenes on our [application note](https://academic.oup.com/bioinformatics/article/35/10/1771/5132696) or on the [github repository](https://github.com/BenoitMorel/ParGenes).
 
 
 ```
@@ -92,16 +92,16 @@ You can find the output gene tree for the family `fam_0` at: `results/practical1
 
 You can try to compare a few trees with a tree viewer. Are they similar?
 
-Are you now able to put all the 50 gene trees into one unique file and compute the average rf distance with raxml-ng? (you can also check the Solution section to get the command for this)
+Are you now able to concatenate all the 50 gene trees into one unique file (with `cat`) and compute the average rf distance with raxml-ng? (you can also check the Solution section to get the command for this)
 
-We will now compute the support values with ParGenes:
+We will now compute the support values with ParGenes (we compute 100 bootstrap trees per family with the option `-b 100`):
 ```
 pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical1/dataset2/pargenes_bstrees -c 2  -R "--model GTR" -b 100
 ```
 
-The analysis might take quite a few minutes. I invite you to have a look at the logs to get information about the alignment sizes. ParGenes indicates the average number of sites and the maximum number of sites. This might already give you a hint about how much information we have in the MSAs. 
+The analysis might take quite a few minutes. I invite you to have a look at the logs to get information about the alignment sizes. ParGenes indicates the average number of sites and the maximum number of sites. This might already give you a hint about how much information we have in the MSAs. You can also check that ParGenes parallelizes the computation on two cores (`-c 2`) by typing the command `top` in another console. `top` shows you which process consumes how much CPU.
 
-When the analysis has finished, you can find the trees with support values at `results/practical1/dataset2/pargenes_bstrees/supports_run/results/fam_1_fasta.support.raxml.support`
+When the analysis has finished, you can find the trees with support values at `results/practical1/dataset2/pargenes_bstrees/supports_run/results/fam_1_fasta.support.raxml.support` (you can replace `fam_1` with the name of any of the 50 family that you want to check).
 
 What can we conclude from the support values?
 
@@ -115,7 +115,7 @@ raxml-ng --rfdist --tree results/practical1/dataset2/all_gene_trees.newick --pre
 
 ```
 
-The support values are very low, and most trees are unreliable. There is not much we can say about this dataset, because we can't get good gene trees. As you have already guessed, the number of sites is very low, and this is enough to explain why the alignments don't support well the gene trees. There might have been ILS or something else explaining part of the conflict, but we can't tell. For this practical, I have generated the data with SimPhy, with a very low population size (-> no ILS), and all the conflict is due to gene tree error.
+The support values are very low, and most trees are unreliable. There is not much we can say about this dataset, because we can't get good gene trees. As you have already guessed, the number of sites is very low, and this is enough to explain why the alignments don't support well the gene trees. There might have been ILS or something else explaining part of the conflict, but we can't tell. For this practical, I have generated the data with SimPhy, with a very low population size (-> no ILS), and all the conflicts are due to gene tree reconstruction error.
 
 
 
