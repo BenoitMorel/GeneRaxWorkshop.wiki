@@ -27,7 +27,7 @@ We can now check the number of inferred events for one of the two families in th
 * TL is the number of transfers for which the gene went extinct in the origin species.
 * Leaf is the number of leaves in the gene tree
 
-That's quite a lot of duplication and losses... We can also have a closer look by visualizing the reconciliation. Open the reconciliation file with either [ThirdKind](https://github.com/simonpenel/thirdkind/) or [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu).
+That's quite a lot of duplication and losses (to count the losses, count the "SL" and "TL" evnets)... We can also have a closer look by visualizing the reconciliation. Open the reconciliation file with either [ThirdKind](https://github.com/simonpenel/thirdkind/) or [RecPhyloVisu](http://phylariane.univ-lyon1.fr/recphyloxml/recphylovisu).
 For instance:
 ```
 thirdkind -f results/practical5/plants/no_correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml -o results/practical5/plants/no_correction.svg
