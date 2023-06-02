@@ -1,15 +1,9 @@
 In this practical, we will cover two standard method for inferring a species tree from single copy gene families: supermatrix (with RAxML-NG) and gene tree (ASTRAL-III). 
 
-# Requirements
-
-For this practical, you need the following tools:
-* python3 with the ete3 library (`sudo pip3 install ete3`)
-* ParGenes (ASTRAL-III and RAxML-NG are installed with ParGenes)
-
 
 # Supermatrix
 
-We will first build a partitionned supermatrix from all gene alignments, and then run RAxML-NG to infer a tree.
+We will first build a partitioned supermatrix from all gene alignments, and then run RAxML-NG to infer a tree.
 I have written a script to do the concatenation for you: `concatenate.py` takes as input a directory with MSAs, a substitution model, and the prefix for the output files. The two last parameters are irrelevant for this practical.
 
 ```
@@ -17,18 +11,18 @@ mkdir -p results/practical2/supermatrix
  ./scripts/concatenate.py data/practical1/dataset2/alignments/ GTR results/practical2/supermatrix/supermatrix none min
 ```
 
-Have a look at the partition file (`results/practical2/supermatrix/supermatrix.part`): each line corresponds to a partition (a chunk of the supermatrix). Here, we use the same model (GTR) for each partition, but you could also use different models. 
+Have a look at the partition file (`results/practical2/supermatrix/supermatrix.part`): each line corresponds to a partition (a chunk of the supermatrix). Here, we use the same model (GTR) for each partition, but you could also use different models.  You can also have a look at the output alignment file, and check that it's the concatenation of all the input alignments.
 
-We can now run RAxML-NG. We can use the parameter "--model" to specify the partition file:
+We can now run RAxML-NG. You can use the parameter "--model" to specify the partition file. 
 ```
 raxml-ng --msa results/practical2/supermatrix/supermatrix.fasta --model results/practical2/supermatrix/supermatrix.part --prefix results/practical2/supermatrix/raxml --threads 2 --all
 ```
 
-`-all` performs 20 tree searches and automatically decides the number of bootstrap trees required to get stable support values (here it should need 50). 
+`-all` performs 20 tree searches and automatically decides the number of bootstrap trees required to get stable support values (here it should need 50). We are using 2 threads for this run. You can type the command `top` in another console to check that raxml uses ~200% of CPU.
 
 Have a look at the output file tree (`results/practical2/supermatrix/raxml.raxml.support`). How much would you trust the (unrooted) tree topology?
 
-Do you remember which unit raxml-ng uses for the branch lengths? Assuming a constant rate of mutations across species, where would you place the root?
+Do you remember which unit raxml-ng uses for the branch lengths? Assuming a constant rate of mutations across species, where would you place the root? (There is a solutions section at the end of this page)
 
 # ASTRAL
 
