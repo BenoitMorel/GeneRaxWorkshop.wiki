@@ -1,6 +1,6 @@
 # Gene tree correction and reconciliation in presence of ILS
 
-_Note: for this practical, try to find the command lines to run yourself. But if it takes too much time for you to figure out how to run the tools, you can also check the solution section. _
+_Note: for this practical, try to find the command lines to run yourself. But if it takes too much time for you to figure out how to run the tools, you can also check the solution section._
 
 The data can be found under `data/practical7/speciesTree.newick`. I generated this dataset with a simulator, without any DTL event, but with quite a lot of ILS (the average relative RF distance between the true gene trees and the species tree is `0.5`). We are doing this to understand the limitations of GeneRax (and all competing tools that I know!!) in presence of very high levels of ILS.
 
