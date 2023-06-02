@@ -1,7 +1,3 @@
-# Requirements
-
-* GeneRax
-
 # Gene tree correction and reconciliation in presence of ILS
 
 _Note: for this practical, try to find the command lines to run yourself. But if it takes too much time for you to figure out how to run the tools, you can also check the solution section. _
