@@ -69,13 +69,16 @@ cp results/practical3/mammal_subsampled/pargenes/mlsearch_run/results/*/*.raxml.
 for file in results/practical3/mammal_subsampled/gene_trees/*; do mv "${file}" "${file/_fasta.raxml}"; done 
 ```
 
+In case you are wondering how the last line works, I am using a for loop combined with [parameter expansion](http://mywiki.wooledge.org/BashGuide/Parameters?#Parameter_Expansion). It will remove the substring "_fasta.raxml" from the file names. I renamed the file such that the script that generates the family file (see below) works.
+
 Then you can generate the family file with the following script:
 
 ```
-python3 GeneRax/scripts/build_families_file.py results/practical3/mammal_subsampled/alignments/ results/practical3/mammal_subsampled/gene_trees/ results/practical3/mammal_subsampled/mappings/ GTR results/practical3/mammal_subsampled/speciesrax_families.txt
+python3 deps/GeneRax/scripts/build_families_file.py results/practical3/mammal_subsampled/alignments/ results/practical3/mammal_subsampled/gene_trees/ results/practical3/mammal_subsampled/mappings/ GTR results/practical3/mammal_subsampled/speciesrax_families.txt
 ```
 
-Alternatively, you could generate the family file yourself with your own script ;-)
+If you don't know/remember what a family file is, have a quick look at the documentation [here](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file). 
+
 
 We can now run SpeciesRax:
 
