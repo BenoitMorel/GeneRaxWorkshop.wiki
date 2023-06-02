@@ -20,6 +20,8 @@ mkdir -p results/practical3/
 python ./scripts/subsample_families.py data/practical3/mammals/  results/practical3/mammal_subsampled 0.1 42 # REPLACE 42 with any other number
 ```
 
+Check the content of the newly created directory `results/practical3/mammal_subsampled`. You should have alignment and mapping files for ~33 families.
+
 
 # Concatenation
 
