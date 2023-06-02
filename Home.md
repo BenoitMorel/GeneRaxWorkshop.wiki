@@ -7,6 +7,7 @@ Welcome to the GeneRax workshop!
 * If you are ahead of time, I sometimes suggest some optional tasks that are a bit more challenging. Alternatively, you can skip the optional tasks and challenge the tools by running some of the analyses on your own data. 
 * If you run late, skip the practical that is blocking you and go to the next one.
 * If there is a mistake in the practical, or if a command does not work on your laptop (I only tried on linux, there might be a few differences on mac for instance) and you have a bypass, please share it with your colleagues: [open an issue](https://github.com/BenoitMorel/GeneRaxWorkshop/issues), describe the problem and your solution.   
+* I ran the practical myself on my laptop, and provide all the output file [here](https://github.com/BenoitMorel/GeneRaxWorkshop/blob/main/benoit_results.tar.gz). You can extract the file with `tar -xzf benoit_results.tar.gz`.
 * Enjoy ;-)
 
 # Are you familiar with the UNIX command lines?
