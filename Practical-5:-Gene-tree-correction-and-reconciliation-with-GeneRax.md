@@ -1,6 +1,13 @@
 # Reconciliation with GeneRax (without gene tree correction)
 
-In this practical, we will work with two plant gene families (under `data/practical5/plants/families/`), from which we already have inferred the gene trees with RAxML-NG. The species tree is provided (`data/practical5/plants/speciesTree.newick`). Let's try to reconcile the gene trees (_without_ gene tree correction):
+In this practical, we will work with two plant gene families (under `data/practical5/plants/families/`). Feel free to explore the files under this directory. I already precomputed gene trees with RAxML-NG. I also provide alignment files, mapping files (to map genes to species), and the species tree is provided (`data/practical5/plants/speciesTree.newick`). 
+
+First, create an empty directory to store our results:
+```
+mkdir -p results/practical5/plants/
+```
+
+Let's try to reconcile the gene trees _without_ gene tree correction:
 
 
 ```
@@ -10,11 +17,11 @@ generax --families data/practical5/plants/families.txt --species-tree data/pract
 * The file [families.txt](https://github.com/BenoitMorel/GeneRaxWorkshop/blob/main/data/practical5/plants/families.txt) contains the paths to the per-family files (the gene trees, the gene-species mappings, and the substitution model).
 * `UndatedDL` is the model of gene tree evolution, that allows duplications and losses (no HGT). To allow HGT, you need to replace it with `UndatedDTL` (which is the default model). Here, we don't expect HGT so we disable it.
 * `EVAL` is the gene tree search strategy. Here, we do not want to optimize the gene tree topology. We only want to reconcile the precomputed gene tree with the species tree.
-* `results/practical5/plants/no_correction/` is the output directory. This directory will be created. Do not forget to remove it if you want to rerun GeneRax from scratch.
+* `results/practical5/plants/no_correction/` is the output directory. This directory will be created. **Important**: do not forget to remove it or to use another prefix if you want to rerun GeneRax from scratch.
 
 We can now check the number of inferred events for one of the two families in the file `results/practical5/plants/no_correction/reconciliations/Phy003AED5_CUCME_eventCounts.txt`.  
-* S is the number of speciations for which both lineages survived
-* SL is the number of speciations of which one of the two lineages went extinct
+* S is the number of speciations for which both child lineages survived
+* SL is the number of speciations for which one of the two child lineages went extinct
 * D is the number of duplications
 * T is the number of transfers for which both child lineages survived
 * TL is the number of transfers for which the gene went extinct in the origin species.
