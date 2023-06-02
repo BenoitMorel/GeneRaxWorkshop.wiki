@@ -4,10 +4,6 @@ _Warning: at this time, AleRax is not published nor officially released. If you 
 You can get more information about AleRax in the [wiki](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax)
 
 
-# Requirements
-
-* AleRax
-
 # Practical
 
 We first build the family file. This time, we only need the gene tree distributions and the mappings. We do not need the alignments nor any substitution model. 
