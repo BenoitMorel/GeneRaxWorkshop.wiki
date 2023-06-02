@@ -67,5 +67,5 @@ Check this [page](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#outputs) f
 
 # Optional: what about HGTs?
 
-You can also try to run GeneRax on the [cyanobacteria dataset](https://github.com/BenoitMorel/GeneRax/tree/master/data/cyanobacteria). You will need to create a family file with the unique gene family from this dataset. Do not forget to replace the `UndatedDL` model with the `UndatedDTL` model.
+Try to run GeneRax on the cyanobacteria dataset (`data/practical5/cyanobacteria/`). You will need to create a family file with the unique gene family from this dataset. Do not forget to replace the `UndatedDL` model with the `UndatedDTL` model, to allow transfer events.
 
