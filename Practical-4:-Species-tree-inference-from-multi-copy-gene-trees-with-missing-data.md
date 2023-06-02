@@ -1,8 +1,3 @@
-# Requirements
-
-* python3
-* GeneRax
-* [Phylo.io](https://phylo.io/index.html#) or any tree viewer.
 
 # SpeciesRax and missing data
 
