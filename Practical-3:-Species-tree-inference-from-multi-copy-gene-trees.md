@@ -40,18 +40,23 @@ The script should generate an alignment file (`results/practical3/mammal_subsamp
 raxml-ng --msa results/practical3/mammal_subsampled/concatenation_min.fasta --model results/practical3/mammal_subsampled/concatenation_min.part --prefix results/practical3/mammal_subsampled/raxml_min --threads 2 --all --tree pars{1} --bs-trees 20
 ```
 
-Does the generated tree correspond to the reference tree? If there are differences, are they correlated to low support values? 
+This might take quite some time depending on which alignments are in your subsample.
 
-If the generated tree does not correspond to the reference tree, maybe it's because we haven't used all the genes (the `min` strategy discards data). Start again this part of the practical but replace `min` with `max` in the commands (don't forget to update the directory names!)
+Does the generated tree correspond to the reference tree? If there are differences, are they correlated to low support values? What is the RF distance between the reference tree and your tree (you can use the script `scripts/rf_distance.py`).
+
+If the generated tree does not correspond to the reference tree, maybe it's because we haven't used all the genes (the `min` strategy discards data). Start again this part of the practical but replace `min` with `max` in the commands (don't forget to update the directory names!). If the first run with min was too slow (> 5min), you can also disable the bootstrap trees for this second run.
 
 # SpeciesRax
 
-We will now try to infer the species tree with SpeciesRax. Instead of concatenating genes, we will infer gene trees with ParGenes and then infer a species tree from the (multi-copy) gene trees. Note that SpeciesRax could perform the gene tree inference, I usually prefer to seperate the two steps (because (i) ParGenes has a better parallel efficiency (ii) if you want to rerun the species tree inference with different parameters, you don't want to rerun the gene tree inference step (iii) you can reuse the gene trees to run other methods such as Asteorid or Astral-Pro).
+We will now try to infer the species tree with SpeciesRax. Instead of concatenating genes, we will infer gene trees with ParGenes and then infer a species tree from the (multi-copy) gene trees. 
 
+Note that you could also use SpeciesRax (instead of ParGenes) to perform the gene tree inference. However, I usually prefer to seperate the two steps (because (i) ParGenes has a better parallel efficiency (ii) if you need to rerun the species tree inference with different parameters, you don't want to rerun the gene tree inference step (iii) you can reuse the gene trees to run other methods such as Asteroid or Astral-Pro).
 
 ```
-ParGenes/pargenes/pargenes.py -a results/practical3/mammal_subsampled/alignments/ -R "--model GTR" -o results/practical3/mammal_subsampled/pargenes -c 2
+pargenes.py -a results/practical3/mammal_subsampled/alignments/ -R "--model GTR" -o results/practical3/mammal_subsampled/pargenes -c 2
 ```
+
+`-o` indicates the output directory, `c` the number of cores, `-a` the directory containing all the alignments, and `GTR` is the substitution model.
 
 Now, we need to prepare a family file for SpeciesRax. This file is required to run GeneRax/SpeciesRax. Please read the corresponding section [here](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file). Writting this file usually requires a bit of scripting. GeneRax provides a [script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_families_file.py) to automatically generate such a file. You first need to have a directory with all gene-to-species mappings (you already have one: `results/practical3/mammal_subsampled/mappings/`), and another directory with all the gene trees. The names of the gene trees (without the file extension) should correspond to the names of the mappings (without the file extension). Those three commands will extract the gene trees from ParGenes and rename them:
 
