@@ -66,7 +66,7 @@ Have a look at the support values. Do you think that the high level of conflicts
 
 ## Solution
 
-As you might have seen, the trees have quite a good support. This does not always mean that the trees are 100% correct, but most likely, the strong differences between the topologies have another biological reason. I have generated those trees and alignments with SimPhy, a simulator that implements the multi-species coalescent model. I have set a large population size, which resulted in very different trees. In this case, the trees that you obtained exactly correspond to the true gene trees, and the conflicts are due to ILS. Note that it could have been due to any other gene tree evolution mechanism (DTL events for instance). 
+As you might have seen, the trees have quite a good support. This suggests that those strong differences between the topologies have a _biological_ explanation and are not due to tree reconstruction error. I have generated those trees and alignments with SimPhy, a simulator that implements the multi-species coalescent model. I have set a large population size, which resulted in very different trees. In this case, the trees that you obtained exactly correspond to the true gene trees, and the conflicts are due to ILS. Note that it could have been due to any other gene tree evolution mechanism (DTL events for instance). 
 
 
 # Second dataset
