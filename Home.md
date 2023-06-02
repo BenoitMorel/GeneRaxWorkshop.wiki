@@ -22,6 +22,11 @@ In this workshop, all commands and scripts can be run from the root directory of
 
 # Getting started:
 
+Before starting, please update the repository:
+```
+git pull
+```
+
 Check that you have all the required dependencies installed (check the README file). Here is the list of all practicals. Each of them should not require more than 30min. I highlighted the most important ones (if you run late, skip the non-highlighted ones):
 
 First session:
