@@ -17,7 +17,7 @@ I encourage you NOT to use the same seed as your neighbors, to check that you ge
 The first parameter is the input datadir, the second parameter is the output datadir, the third parameter is the proportion of families that we want to keep, and the last parameter is the random seed (replace it with another value):
 ```
 mkdir -p results/practical3/
-python ./scripts/practical3/subsample_families.py data/mammals/  results/practical3/mammal_subsampled 0.1 42 # REPLACE 42 with any other number
+python ./scripts/subsample_families.py data/practical3/mammals/  results/practical3/mammal_subsampled 0.1 42 # REPLACE 42 with any other number
 ```
 
 
