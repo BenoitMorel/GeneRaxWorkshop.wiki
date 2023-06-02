@@ -1,12 +1,3 @@
-# Requirement
-
-For this practical, you need the following tools:
-* [ParGenes](https://github.com/BenoitMorel/ParGenes)
-* [RAxML-NG](https://github.com/amkozlov/raxml-ng), but it is already shipped with ParGenes (`ParGenes/raxml-ng/bin/raxml-ng`)
-* [Phylo.io](https://phylo.io/index.html#) or any tree viewer that can display bootstrap support values.
-
-RAxML-NG is the most recent implementation of RAxML. ParGenes is a wrapper around RAxML-NG for gene tree inference.
-
 All scripts and command lines will be run from the directory `GeneRaxWorkshop` (the root of this github repository)
 
 # First dataset
@@ -31,9 +22,9 @@ raxml-ng --msa data/practical1/dataset1/alignments/fam_0.fasta --model GTR --sea
 
 Repeat this for all three alignments (and update the prefix!)
 
-Check that the gene trees were generated in `results/practical1/dataset1/fam_0.raxml.bestTree`. 
+Check that the gene trees were generated in `results/practical1/dataset1/fam_0.raxml.bestTree`, `results/practical1/dataset1/fam_1.raxml.bestTree`, and `results/practical1/dataset1/fam_2.raxml.bestTree`. 
 
-It's now time to have a look at the gene trees with any tree viewer. Do they have the same topology? Or are they different from each other? Please note that raxml-ng infers _unrooted_ trees. When comparing the trees, do not look at the position of the root.
+It's now time to have a look at the gene trees with a tree viewer (I like [Phylo.io](http://phylo.io/index.html) but feel free to use your favorite tree viewer software). Do they have the same topology? Or are they different from each other? Please note that raxml-ng infers _unrooted_ trees. When comparing the trees, do not look at the position of the root.
 
 A more systematic way for comparing a set of trees is to compute the average distance between each pair of trees (here: (d(tree1, tree2) + d(tree2, tree3) + d(tree1, tree3)) / 3). You can use raxml for that:
 ```
