@@ -58,7 +58,7 @@ pargenes.py -a results/practical3/mammal_subsampled/alignments/ -R "--model GTR"
 
 `-o` indicates the output directory, `c` the number of cores, `-a` the directory containing all the alignments, and `GTR` is the substitution model.
 
-Now, we need to prepare a family file for SpeciesRax. This file is required to run GeneRax/SpeciesRax. Please read the corresponding section [here](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file). Writting this file usually requires a bit of scripting. GeneRax provides a [script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_families_file.py) to automatically generate such a file. You first need to have a directory with all gene-to-species mappings (you already have one: `results/practical3/mammal_subsampled/mappings/`), and another directory with all the gene trees. The names of the gene trees (without the file extension) should correspond to the names of the mappings (without the file extension). Those three commands will extract the gene trees from ParGenes and rename them:
+Now, we need to prepare a family file for SpeciesRax. This file is required to run GeneRax/SpeciesRax. Please read the corresponding section [here](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file). Writting this file usually requires a bit of scripting. GeneRax provides a [script](https://github.com/BenoitMorel/GeneRax/blob/master/scripts/build_family_file.py) to automatically generate such a file. You first need to have a directory with all gene-to-species mappings (you already have one: `results/practical3/mammal_subsampled/mappings/`), and another directory with all the gene trees. The names of the gene trees (without the file extension) should correspond to the names of the mappings (without the file extension). Those three commands will extract the gene trees from ParGenes and rename them:
 
 ```
 # create the directory that will contain the gene trees
@@ -74,7 +74,7 @@ In case you are wondering how the last line works, I am using a for loop combine
 Then you can generate the family file with the following script:
 
 ```
-python3 deps/GeneRax/scripts/build_families_file.py results/practical3/mammal_subsampled/alignments/ results/practical3/mammal_subsampled/gene_trees/ results/practical3/mammal_subsampled/mappings/ GTR results/practical3/mammal_subsampled/speciesrax_families.txt
+python3 deps/GeneRax/scripts/build_family_file.py results/practical3/mammal_subsampled/alignments/ results/practical3/mammal_subsampled/gene_trees/ results/practical3/mammal_subsampled/mappings/ GTR results/practical3/mammal_subsampled/speciesrax_families.txt
 ```
 
 If you don't know/remember what a family file is, have a quick look at the documentation [here](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file). 
