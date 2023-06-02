@@ -22,7 +22,7 @@ In this workshop, all commands and scripts can be run from the root directory of
 
 # Getting started:
 
-Check that you have all the required dependencies installed (check the README file). Here is the list of all practicals. I highlighted the most important ones (if you run late, skip the non-highlighted ones):
+Check that you have all the required dependencies installed (check the README file). Here is the list of all practicals. Each of them should not require more than 30min. I highlighted the most important ones (if you run late, skip the non-highlighted ones):
 
 First session:
 * [**practical 1**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-1:-Gene-tree-incongruence-or-gene-tree-error%3F): Gene tree incongruence or gene tree error?
