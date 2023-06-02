@@ -1,6 +1,4 @@
-# Requirements
 
-* GeneRax
 
 # The penguin expert
 
