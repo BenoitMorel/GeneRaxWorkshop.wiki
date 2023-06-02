@@ -43,6 +43,4 @@ At the top level of the reconciliation directory, AleRax also provides general i
 Infer gene trees with ParGenes, and compute the species tree with SpeciesRax from the inferred gene trees. Do you obtain the same species tree (the true species tree can be found here: `data/practical8/referenceSpeciesTree.newick`)? 
 
 
-# Solution
-
 
