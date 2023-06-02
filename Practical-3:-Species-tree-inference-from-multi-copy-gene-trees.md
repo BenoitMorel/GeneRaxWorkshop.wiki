@@ -1,8 +1,4 @@
-# Requirements
 
-* python3 with ete3
-* GeneRax (we'll use SpeciesRax)
-* RAxML-NG (if you have installed ParGenes, you already have it)
 
 # Subsample the data
 
