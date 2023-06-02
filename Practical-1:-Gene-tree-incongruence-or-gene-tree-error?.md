@@ -52,7 +52,7 @@ The trees should be drastically different from each other. At this point, I enco
 
 There can be multiple explanations for the conflicts between gene trees. There might be something interesting going on (ILS, paralogy, HGT etc.), or maybe the gene trees are too difficult to infer and the trees are wrong. It could also be both ;-)
 
-In this practical, we will check if gene tree error could explain the conflicts. We will compute the support values on each gene tree. Run for each of the three families:
+In this practical, we will check if gene tree error could explain the conflicts. We will compute the support values on each gene tree. Run for each of the three families (don't forget to update the alignment and prefix paths for each family):
 
 ```
 raxml-ng --msa data/practical1/dataset1/alignments/fam_0.fasta --model GTR  --prefix results/practical1/dataset1/bs_fam_0 --tree pars{1} --bs-trees 100 --all
