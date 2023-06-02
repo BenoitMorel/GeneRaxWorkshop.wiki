@@ -1,10 +1,3 @@
-#Requirements
-
-You will need the following tools:
-* GeneRax
-* Thirdkind
-
-
 # Reconciliation with GeneRax (without gene tree correction)
 
 In this practical, we will work with two plant gene families (under `data/practical5/plants/families/`), from which we already have inferred the gene trees with RAxML-NG. The species tree is provided (`data/practical5/plants/speciesTree.newick`). Let's try to reconcile the gene trees (_without_ gene tree correction):
