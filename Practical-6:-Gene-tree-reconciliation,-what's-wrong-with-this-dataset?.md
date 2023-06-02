@@ -25,6 +25,8 @@ You have serious doubts about those transfers. And you don't believe that this c
 
 Try to fix the problem by yourself and to run GeneRax again on the corrected input dataset, to see if you still observe many transfers. If you don't know what to do, go to the solution section.
 
+Hint: you might want to run SpeciesRax ;-)
+
 
 
 
