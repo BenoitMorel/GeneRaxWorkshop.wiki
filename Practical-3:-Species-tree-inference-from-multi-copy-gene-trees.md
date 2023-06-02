@@ -27,7 +27,7 @@ Check the content of the newly created directory `results/practical3/mammal_subs
 
 You should now have a dataset with 33 multi-copy gene families. We will try two naive (and not recommended...) approaches to concatenated them into a supermatrix:
 * `min` concatenation: for each family, we randomly pick only one gene per species, and add them to the alignment. The other genes are not used.
-* `max` concatenation: for each family, we apply the `min` strategy. Then, we remove from the gene alignment the genes that were added to the supermatrix. We repeat the procedure until there is no gene in the gene alignment. This way, we use `all` the genes.
+* `max` concatenation: for each family, we apply the `min` strategy. Then, we remove from the gene alignment the genes that were added to the supermatrix. We repeat the procedure until there is no gene in the gene alignment. This way, we use _all_ the genes.
 
 I provide a script to concatenate the alignments for you. Let's start with the min approach:
 ```
