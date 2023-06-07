@@ -4,15 +4,12 @@ Welcome to the GeneRax workshop!
 
 * If you need help: first ask your neighbors if they have a solution. Otherwise, do not hesitate to ask the instructors. 
 * Work with your neighbors: I sometimes ask questions in the practical, I encourage you to discuss the answer with your neighbors. 
-* If you run late: don't worry, you don't have to finish all the exercices. Some of them are more important (the highlighted ones). You can skip the other ones if you run out of time. The first practical is a bit longer than the other ones but is also more guided.
-* I ran the practical myself on my laptop, and provide all the output file [here](https://github.com/BenoitMorel/GeneRaxWorkshop/blob/main/benoit_results.tar.gz). You can extract the file with `tar -xzf benoit_results.tar.gz`. You shouldn't need those file if everything goes fine. 
+* Don't worry, you don't have to finish all the exercices. I encourage you to start with the most important ones (they are highlighted). The first practical is a bit longer than the other ones but is also more guided. If you are done with the highlighted practicals, pick the ones that you think are the most interesting for you.
 * Enjoy ;-)
 
 # Are you familiar with the UNIX command lines?
 
-Most tools that we will use do not have a graphical interface. You will have to use the UNIX console to run them. If you don't know the basic commands (`ls`, `rm`, `cp`, `mv`, `cat`/`less` etc.), you might want to learn them first. For instance:
-* A quick introduction to the command line [here](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) (read 3, 4, and 5)
-* A [list](https://www.guru99.com/linux-commands-cheat-sheet.html) of the basic commands
+Most tools that we will use do not have a graphical interface. You will have to use the UNIX console to run them. If you don't know the basic commands (`ls`, `rm`, `cp`, `mv`, `cat`/`less` etc.), you might want to learn them first. For instance, here is a [list](https://www.guru99.com/linux-commands-cheat-sheet.html) of the basic commands
 
 If you are uncomfortable with using the console, I strongly encourage you to do this practical in pair with another student that knows how to use it.
 
