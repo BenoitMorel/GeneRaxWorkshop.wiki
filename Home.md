@@ -4,7 +4,7 @@ Welcome to the GeneRax workshop!
 
 * If you need help: first ask your neighbors if they have a solution. Otherwise, do not hesitate to ask the instructors. 
 * Work with your neighbors: I sometimes ask questions in the practical, I encourage you to discuss the answer with your neighbors. 
-* If you run late: don't worry, you don't have to finish all the exercices. Some of them are more important (the highlighted ones). You can skip the other ones if you run out of time.
+* If you run late: don't worry, you don't have to finish all the exercices. Some of them are more important (the highlighted ones). You can skip the other ones if you run out of time. The first practical is a bit longer than the other ones but is also more guided.
 * I ran the practical myself on my laptop, and provide all the output file [here](https://github.com/BenoitMorel/GeneRaxWorkshop/blob/main/benoit_results.tar.gz). You can extract the file with `tar -xzf benoit_results.tar.gz`. You shouldn't need those file if everything goes fine. 
 * Enjoy ;-)
 
