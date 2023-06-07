@@ -27,10 +27,7 @@ We can now check the number of inferred events for one of the two families in th
 * TL is the number of transfers for which the gene went extinct in the origin species.
 * Leaf is the number of leaves in the gene tree
 
-That's quite a lot of duplications and losses (to count the losses, count the "SL" and "TL" events)... We can also have a closer look by visualizing the reconciliation. Open the reconciliation file `results/practical5/plants/no_correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml` with  [ThirdKind](http://thirdkind.univ-lyon1.fr/).
-
-
-This will produce an SVG file that can be opened with any image viewer.
+That's quite a lot of duplications and losses (to count the losses, count the "SL" and "TL" events)... We can also have a closer look by visualizing the reconciliation. Open the reconciliation file `results/practical5/plants/no_correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml` with  [ThirdKind](http://thirdkind.univ-lyon1.fr/). You have to use the Browse button under "Single recPhyloXML file : 2-level reconciliation", find your xml file, open it, and then click on "Generate SVG" (you don't need to check the optional box).
 
 If you encounter in issue with Thirdkind, you can also have a look at the Thirdkind output that I generated [here](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_no_correction.svg).
 
