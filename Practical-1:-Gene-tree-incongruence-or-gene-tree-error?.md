@@ -1,4 +1,4 @@
-All scripts and command lines will be run from the directory `GeneRaxWorkshop` (the root of this github repository)
+_**Important**_: all scripts and command lines will be run from the directory `GeneRaxWorkshop` (the root of this github repository)
 
 # First dataset
 
