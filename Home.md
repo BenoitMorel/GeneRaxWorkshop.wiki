@@ -18,15 +18,6 @@ In this workshop, all commands and scripts can be run from the root directory of
 
 # Getting started:
 
-
-Before starting, please update the repository:
-```
-cd GeneRaxWorkshop
-git pull
-```
-
-All the commands that you will have to run will be run from this directory. 
-
 Here is the list of all practicals. I highlighted the most important ones (if you run late, skip the non-highlighted ones):
 
 First session:
