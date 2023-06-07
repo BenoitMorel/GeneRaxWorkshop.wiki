@@ -2,17 +2,15 @@ Welcome to the GeneRax workshop!
 
 # General guidelines: 
 
-* If you need help: first ask your neighbor if he can help you. Otherwise, do not hesitate to ask the instructors. If you are doing this from home, you can ask questions by [opening an issue](https://github.com/BenoitMorel/GeneRaxWorkshop/issues).
+* If you need help: first ask your neighbors if they have a solution. Otherwise, do not hesitate to ask the instructors. 
 * Work with your neighbors: I sometimes ask questions in the practical, I encourage you to discuss the answer with your neighbors. 
-* If you are ahead of time, I sometimes suggest some optional tasks that are a bit more challenging. Alternatively, you can skip the optional tasks and challenge the tools by running some of the analyses on your own data. 
-* If you run late, skip the practical that is blocking you and go to the next one.
-* If there is a mistake in the practical, or if a command does not work on your laptop (I only tried on linux, there might be a few differences on mac for instance) and you have a bypass, please share it with your colleagues: [open an issue](https://github.com/BenoitMorel/GeneRaxWorkshop/issues), describe the problem and your solution.   
+* If you run late: don't worry, you don't have to finish all the exercices. Some of them are more important (the highlighted ones). You can skip the other ones if you run out of time.
 * I ran the practical myself on my laptop, and provide all the output file [here](https://github.com/BenoitMorel/GeneRaxWorkshop/blob/main/benoit_results.tar.gz). You can extract the file with `tar -xzf benoit_results.tar.gz`. You shouldn't need those file if everything goes fine. 
 * Enjoy ;-)
 
 # Are you familiar with the UNIX command lines?
 
-Most tools that we will use do not have a graphical interface. You will have to use the UNIX console to run them. If you don't know the basic commands (`ls`, `rm`, `cp`, `mv`, `cat` etc.), you might want to learn them first. For instance:
+Most tools that we will use do not have a graphical interface. You will have to use the UNIX console to run them. If you don't know the basic commands (`ls`, `rm`, `cp`, `mv`, `cat`/`less` etc.), you might want to learn them first. For instance:
 * A quick introduction to the command line [here](https://ubuntu.com/tutorials/command-line-for-beginners#1-overview) (read 3, 4, and 5)
 * A [list](https://www.guru99.com/linux-commands-cheat-sheet.html) of the basic commands
 
@@ -23,12 +21,16 @@ In this workshop, all commands and scripts can be run from the root directory of
 
 # Getting started:
 
+
 Before starting, please update the repository:
 ```
+cd GeneRaxWorkshop
 git pull
 ```
 
-Check that you have all the required dependencies installed (check the README file). Here is the list of all practicals. Each of them should not require more than 30min. I highlighted the most important ones (if you run late, skip the non-highlighted ones):
+All the commands that you will have to run will be run from this directory. 
+
+Here is the list of all practicals. I highlighted the most important ones (if you run late, skip the non-highlighted ones):
 
 First session:
 * [**practical 1**](https://github.com/BenoitMorel/GeneRaxWorkshop/wiki/Practical-1:-Gene-tree-incongruence-or-gene-tree-error%3F): Gene tree incongruence or gene tree error?
