@@ -8,7 +8,7 @@ We will work with a dataset covering 14 mammal species. This time, the expected 
 tar -xzf data/practical3/mammals.tar.gz -C data/practical3
 ```
 
-The dataset that we want to analyze is quite large (333 mammal gene families) for the practical. We will first randomly select a subset of families to run the analyses faster. If you are ahead of time, you can rewrite the script yourself in the scripting language of your choice, to sharpen your programming skills (without ChatGPT :D). 
+The dataset that we want to analyze is quite large (333 mammal gene families) for the practical. We will first randomly select a subset of families to run the analyses faster. 
 
 My subsampling script takes as input a random seed. If you don't know what a seed is, it's a number that you can give to programs that use randomness, in order to be able to reproduce a run: if you run the same program twice with the same inputs AND the same random seed, they _should_ output the exact same result. If you run them with a different seed, they _might_ output different results. Programs such as RAxML-NG and SpeciesRax/GeneRax also allow users to specify a seed.
 
@@ -17,7 +17,7 @@ I encourage you NOT to use the same seed as your neighbors, to check that you ge
 The first parameter is the input datadir, the second parameter is the output datadir, the third parameter is the proportion of families that we want to keep, and the last parameter is the random seed (replace it with another value):
 ```
 mkdir -p results/practical3/
-python ./scripts/subsample_families.py data/practical3/mammals/  results/practical3/mammal_subsampled 0.1 42 # REPLACE 42 with any other number
+python ./scripts/subsample_families.py data/practical3/mammals/  results/practical3/mammal_subsampled 0.1 42 # REPLACE 42 with any other number between 0 and 100000
 ```
 
 Check the content of the newly created directory `results/practical3/mammal_subsampled`. You should have alignment and mapping files for ~33 families.
