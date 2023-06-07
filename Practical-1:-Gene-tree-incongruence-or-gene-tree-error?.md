@@ -119,12 +119,12 @@ You can try to compare a few trees with a tree viewer. Are they similar?
 
 Are you now able to concatenate all the 50 gene trees into one unique file (with `cat`) and compute the average rf distance with raxml-ng? (you can also check the Solution section to get the command for this)
 
-We will now compute the support values with ParGenes (we compute 100 bootstrap trees per family with the option `-b 100`):
+We will now compute the support values with ParGenes. We compute 20 bootstrap trees per family with the option `-b 20`. Note that we usually compute at least 100 bootstrap trees, but this might take too long on your workstations.
 ```
-pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical1/dataset2/pargenes_bstrees -c 2  -R "--model GTR" -b 100
+pargenes.py -a data/practical1/dataset2/alignments/ -o results/practical1/dataset2/pargenes_bstrees -c 2  -R "--model GTR" -b 20
 ```
 
-The analysis might take a few minutes. I invite you to have a look at the logs to get information about the alignment sizes. ParGenes indicates the average number of sites and the maximum number of sites. This might already give you a hint about how much information we have in the MSAs. You can also check that ParGenes parallelizes the computation on two cores (`-c 2`) by typing the command `top` in another console. `top` shows you which process consumes how much CPU.
+The analysis might take a few minutes. I invite you to have a look at the logs to get information about the alignment sizes. ParGenes indicates the average number of sites and the maximum number of sites. This might already give you a hint about how much information we have in the MSAs. 
 
 When the analysis has finished, you can find the trees with support values at `results/practical1/dataset2/pargenes_bstrees/supports_run/results/fam_1_fasta.support.raxml.support` (you can replace `fam_1` with the name of any of the 50 family that you want to check).
 
