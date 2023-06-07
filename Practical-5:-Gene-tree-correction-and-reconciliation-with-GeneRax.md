@@ -39,10 +39,10 @@ Gene MSAs are often too short to correctly resolve the gene trees. As a result, 
 
 To solve this problem, we have to perform gene tree correction first. GeneRax uses a joint model of sequence and gene evolution to infer accurate gene trees from the MSAs _and_ the species tree. For more information about the method, please read our [manuscript](https://academic.oup.com/mbe/article/37/9/2763/5851843). Run the following command (if you have MPI installed, you can also parallelize with `mpiexec -np 4` and replace `4` with the number of cores that you have on your machine):
 ```
-generax --families data/practical5/plants/families.txt --species-tree data/practical5/plants/speciesTree.newick  --rec-model UndatedDL --prefix results/practical5/plants/correction/ --strategy SPR
+generax --families data/practical5/plants/families.txt --species-tree data/practical5/plants/speciesTree.newick  --rec-model UndatedDL --prefix results/practical5/plants/correction/ --strategy SPR --max-spr-radius 3
 ```
 
-We have changed the strategy (SPR instead of EVAL) and the output directory name. The gene tree correction is a tree search algorithm and takes more time than the reconciliation alone (40sec on my laptop). The new reconciliation file is: `results/practical5/plants/correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml`. I obtain the following [reconciliation](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_correction.svg). 
+We have changed the strategy (SPR instead of EVAL) and the output directory name. The gene tree correction is a tree search algorithm and takes more time than the reconciliation alone. The parameter `--max-spr-radius 3` makes the run faster but potentially less accurate (we only use it for this workshop because some of your workstations are very slow). The new reconciliation file is: `results/practical5/plants/correction/reconciliations/Phy003AED5_CUCME_reconciliated.xml`. I obtain the following [reconciliation](https://github.com/BenoitMorel/GeneRax/blob/master/data/pictures/rec_correction.svg). 
 
 What is the effect on the number of gene duplications and losses? Does it look more plausible?
 
@@ -53,7 +53,7 @@ By default, all families share the same DTL rates. GeneRax also provides an opti
 
 Run:
 ```
-generax --families data/practical5/plants/families.txt --species-tree data/practical5/plants/speciesTree.newick  --rec-model UndatedDL --prefix results/practical5/plants/correction_perfam/ --strategy SPR --per-family-rates
+generax --families data/practical5/plants/families.txt --species-tree data/practical5/plants/speciesTree.newick  --rec-model UndatedDL --prefix results/practical5/plants/correction_perfam/ --strategy SPR --per-family-rates  --max-spr-radius 3
 ```
 
 You can find the per-family rates in the `stats.txt` files: `results/practical5/plants/correction_perfam/results/Phy003AED5_CUCME/stats.txt`
