@@ -10,7 +10,7 @@ We first build the family file. This time, we only need the gene tree distributi
 
 ```
 mkdir -p results/practical8
-./deps/AleRax/scripts/build_family_file.py data/practical8/trees/ data/practical8/mappings/ results/practical8/families.txt
+/usr/local/GeneRaxWorkshop/deps/AleRax/scripts/build_family_file.py data/practical8/trees/ data/practical8/mappings/ results/practical8/families.txt
 ```
 
 Now let's run AleRax. We will infer the species tree and sample gene tree distributions in one run:
