@@ -74,7 +74,7 @@ In case you are wondering how the last line works, I am using a for loop combine
 Then you can generate the family file with the following script:
 
 ```
-python3 deps/GeneRax/scripts/build_family_file.py results/practical3/mammal_subsampled/alignments/ results/practical3/mammal_subsampled/gene_trees/ results/practical3/mammal_subsampled/mappings/ GTR results/practical3/mammal_subsampled/speciesrax_families.txt
+python3 /usr/local/GeneRaxWorkshop/deps/GeneRax/scripts/build_family_file.py results/practical3/mammal_subsampled/alignments/ results/practical3/mammal_subsampled/gene_trees/ results/practical3/mammal_subsampled/mappings/ GTR results/practical3/mammal_subsampled/speciesrax_families.txt
 ```
 
 If you don't know/remember what a family file is, have a quick look at the documentation [here](https://github.com/BenoitMorel/GeneRax/wiki/GeneRax#families-file). 
