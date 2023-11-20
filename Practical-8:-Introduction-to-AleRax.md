@@ -1,5 +1,4 @@
 
-_Warning: at this time, AleRax is not published nor officially released. If you want to use it for a real analysis, let me know beforehand, to make sure that the features that you need are already working properly._
 
 You can get more information about AleRax in the [wiki](https://github.com/BenoitMorel/AleRax/wiki/Running-AleRax)
 
